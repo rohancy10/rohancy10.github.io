@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rohan Choudhury · Identity &amp; Access Management</title>
+
+<meta name="description" content="Identity and access management specialist with 5+ years across IGA, privileged access and security automation. RSA IG&amp;L, One Identity Safeguard, Microsoft Entra ID, Active Directory and SAP in SOX-regulated global enterprises.">
+<meta name="author" content="Rohan Choudhury">
+<meta name="theme-color" content="#06070D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F7FC" media="(prefers-color-scheme: light)">
+
+<!-- Update these two URLs if you publish under a different GitHub Pages address. -->
+<link rel="canonical" href="https://rohancy10.github.io/">
+<meta property="og:url" content="https://rohancy10.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Rohan Choudhury · Identity &amp; Access Management">
+<meta property="og:description" content="I build the workflows that decide who gets access to what, run the platforms they live in, and turn compliance requirements into automated controls.">
+<meta property="og:image" content="https://rohancy10.github.io/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rohan Choudhury · Identity &amp; Access Management">
+<meta name="twitter:description" content="IGA, privileged access and security automation across global enterprise environments.">
+<meta name="twitter:image" content="https://rohancy10.github.io/assets/img/og-image.png">
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/favicon.svg">
+
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/spacegrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<noscript><style>
+  /* Without JS nothing animates in, and the accordions never open. Show it all. */
+  .rise, .reveal { opacity: 1 !important; transform: none !important; }
+  .job__body, .job__body[hidden] { display: block !important; height: auto !important; }
+  .lc__panel, .lc__panel[hidden] { display: block !important; }
+  .lc__panel + .lc__panel { margin-top: 2rem; border-top: 1px solid var(--stroke); padding-top: 2rem; }
+  .hero__net, .lc__foot, .switch { display: none !important; }
+  .meter__fill { width: 100% !important; }
+</style></noscript>
+
+<script>
+  /* Set the theme before first paint so there is no flash. */
+  (function () {
+    try {
+      var saved = localStorage.getItem('rc-theme');
+      var system = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', saved || system);
+    } catch (e) {}
+  })();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Rohan Choudhury",
+  "jobTitle": "Application Manager, Identity & Access Management",
+  "email": "mailto:rohanchoudhury.ce@gmail.com",
+  "url": "https://rohancy10.github.io/",
+  "sameAs": ["https://www.linkedin.com/in/rohancy10/"],
+  "address": { "@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN" },
+  "worksFor": { "@type": "Organization", "name": "Nouryon" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "National Institute of Technology, Durgapur" },
+  "knowsAbout": [
+    "Identity Governance and Administration",
+    "Privileged Access Management",
+    "RSA Identity Governance & Lifecycle",
+    "One Identity Safeguard",
+    "Microsoft Entra ID",
+    "Active Directory",
+    "SOX compliance",
+    "Access certification",
+    "Role-based access control",
+    "Segregation of duties"
+  ]
+}
+</script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="mesh" aria-hidden="true">
+  <span class="mesh__blob mesh__blob--a"></span>
+  <span class="mesh__blob mesh__blob--b"></span>
+  <span class="mesh__blob mesh__blob--c"></span>
+  <span class="mesh__blob mesh__blob--d"></span>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<div class="spotlight" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span class="progress__bar" id="progressBar"></span></div>
+
+<!-- ───────────────────────────────  NAV  ─────────────────────────────── -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="#top" aria-label="Rohan Choudhury, back to top">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="5.2" class="bm-core"/>
+        <circle cx="16" cy="16" r="11" class="bm-ring"/>
+        <circle cx="16" cy="5"  r="2.3" class="bm-node"/>
+        <circle cx="25.5" cy="21.5" r="2.3" class="bm-node"/>
+        <circle cx="6.5"  cy="21.5" r="2.3" class="bm-node"/>
+      </svg>
+      <span class="brand__text">Rohan&nbsp;Choudhury</span>
+    </a>
+
+    <nav class="nav__links" id="navLinks" aria-label="Sections">
+      <a href="#overview">Overview</a>
+      <a href="#lifecycle">Lifecycle</a>
+      <a href="#governance">Governance</a>
+      <a href="#experience">Experience</a>
+      <a href="#stack">Stack</a>
+      <a href="#education">Education</a>
+      <span class="nav__pill" id="navPill" aria-hidden="true"></span>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch colour theme" title="Switch theme">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+      </button>
+      <a class="btn btn--ghost btn--sm" href="assets/Rohan_Choudhury_IAM_Resume.pdf" download>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="btn__i"><path d="M12 3v12m0 0l-4.2-4.2M12 15l4.2-4.2M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></svg>
+        Résumé
+      </a>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ───────────────────────────────  HERO  ────────────────────────────── -->
+<section class="hero" id="top">
+  <canvas class="hero__net" id="netCanvas" aria-hidden="true"></canvas>
+
+  <div class="wrap hero__inner">
+    <p class="eyebrow rise" data-d="0">
+      <span class="eyebrow__dot" aria-hidden="true"></span>
+      Identity &amp; Access Management
+    </p>
+
+    <h1 class="hero__name rise" data-d="1">Rohan Choudhury</h1>
+
+    <p class="hero__lede rise" data-d="2">
+      I build the workflows that decide <em>who gets access to what</em>, run the platforms
+      they live in, and turn compliance requirements into controls that prove themselves
+      to auditors.
+    </p>
+
+    <p class="hero__meta rise" data-d="3">
+      <span>5+ years</span><i aria-hidden="true"></i>
+      <span>IGA · PAM · Security automation</span><i aria-hidden="true"></i>
+      <span>Mumbai, India</span>
+    </p>
+
+    <div class="hero__cta rise" data-d="4">
+      <a class="btn btn--primary magnet" href="#contact">
+        Get in touch
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="btn__i"><path d="M5 12h13m0 0l-5.2-5.2M18 12l-5.2 5.2"/></svg>
+      </a>
+      <a class="btn btn--ghost magnet" href="https://www.linkedin.com/in/rohancy10/" target="_blank" rel="noopener noreferrer">
+        LinkedIn
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="btn__i"><path d="M8 17V10M8 7.2v.1M12 17v-4a3 3 0 0 1 6 0v4"/><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="3.4"/></svg>
+      </a>
+      <a class="btn btn--ghost magnet" href="assets/Rohan_Choudhury_IAM_Resume.pdf" download>
+        Download résumé
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="btn__i"><path d="M12 3v12m0 0l-4.2-4.2M12 15l4.2-4.2M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <a class="hero__scroll" href="#overview" aria-label="Scroll to overview">
+    <span class="hero__scroll-line" aria-hidden="true"></span>
+    <span class="hero__scroll-txt">Scroll</span>
+  </a>
+</section>
+
+<!-- ─────────────────────────────  METRICS  ───────────────────────────── -->
+<section class="band" aria-label="Key figures">
+  <div class="wrap band__grid">
+    <div class="stat reveal">
+      <span class="stat__n" data-count="10000" data-suffix="+" data-format="k">0</span>
+      <span class="stat__l">Enterprise users<br>under governance</span>
+    </div>
+    <div class="stat reveal" data-d="1">
+      <span class="stat__n" data-count="30" data-suffix="+">0</span>
+      <span class="stat__l">Applications<br>integrated</span>
+    </div>
+    <div class="stat reveal" data-d="2">
+      <span class="stat__n" data-count="60" data-suffix="%">0</span>
+      <span class="stat__l">Fewer recurring<br>identity incidents</span>
+    </div>
+    <div class="stat reveal" data-d="3">
+      <span class="stat__n" data-count="80" data-suffix="%">0</span>
+      <span class="stat__l">Less manual<br>operational workload</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────  OVERVIEW  ──────────────────────────── -->
+<section class="sec" id="overview">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="sec__num">01</span>
+      <h2 class="sec__title">Three sides of the same problem</h2>
+    </header>
+
+    <div class="lede reveal" data-d="1">
+      <p>
+        Most identity work sits on one side of a line: engineers who ship connectors, or
+        governance analysts who run campaigns. Five years across
+        <strong>RSA IG&amp;L</strong>, <strong>One Identity</strong>,
+        <strong>Microsoft Entra ID</strong>, Active Directory and SAP have put me on both
+        sides, plus the platform underneath them.
+      </p>
+      <p>
+        That combination is where the tool-agnostic instinct comes from: knowing what a
+        control actually has to do, separate from whichever product happens to be
+        implementing it this year.
+      </p>
+    </div>
+
+    <div class="cards">
+      <article class="card tilt reveal" data-d="0">
+        <span class="card__tag">Engineer</span>
+        <h3 class="card__h">Connectors and workflows</h3>
+        <p class="card__p">
+          REST, SOAP/WSDL, SCIM, LDAP and DB/JDBC integrations across Active Directory,
+          Entra ID and SAP, plus joiner-mover-leaver lifecycle workflows and provisioning
+          across 10+ business units.
+        </p>
+        <span class="card__glow" aria-hidden="true"></span>
+      </article>
+
+      <article class="card tilt reveal" data-d="1">
+        <span class="card__tag">Operate</span>
+        <h3 class="card__h">The platform itself</h3>
+        <p class="card__p">
+          Installations, patching, migrations and version upgrades for RSA IG&amp;L, with
+          root-cause analysis on access and infrastructure incidents and the preventive
+          controls behind a 60% drop in recurring identity issues.
+        </p>
+        <span class="card__glow" aria-hidden="true"></span>
+      </article>
+
+      <article class="card tilt reveal" data-d="2">
+        <span class="card__tag">Govern</span>
+        <h3 class="card__h">What it ends up granting</h3>
+        <p class="card__p">
+          Access certification campaigns, RBAC and segregation of duties, privileged access
+          under One Identity Safeguard, and SOX-aligned controls designed with internal
+          audit and external compliance teams.
+        </p>
+        <span class="card__glow" aria-hidden="true"></span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────  LIFECYCLE  ──────────────────────────── -->
+<section class="sec sec--tint" id="lifecycle">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="sec__num">02</span>
+      <h2 class="sec__title">The identity lifecycle, end to end</h2>
+      <p class="sec__sub">
+        A walkthrough of the joiner-mover-leaver workflows and certification campaigns I
+        design and operate. Pick a stage, or let it run.
+      </p>
+    </header>
+
+    <div class="lc reveal" data-d="1">
+
+      <div class="lc__tabs" role="tablist" aria-label="Lifecycle stages">
+        <button class="lc__tab is-active" role="tab" id="tab-joiner"  aria-selected="true"  aria-controls="panel-joiner"  data-stage="joiner">
+          <span class="lc__tab-i" aria-hidden="true">01</span><span>Joiner</span>
+        </button>
+        <button class="lc__tab" role="tab" id="tab-mover"   aria-selected="false" aria-controls="panel-mover"   data-stage="mover"  tabindex="-1">
+          <span class="lc__tab-i" aria-hidden="true">02</span><span>Mover</span>
+        </button>
+        <button class="lc__tab" role="tab" id="tab-leaver"  aria-selected="false" aria-controls="panel-leaver"  data-stage="leaver" tabindex="-1">
+          <span class="lc__tab-i" aria-hidden="true">03</span><span>Leaver</span>
+        </button>
+        <button class="lc__tab" role="tab" id="tab-certify" aria-selected="false" aria-controls="panel-certify" data-stage="certify" tabindex="-1">
+          <span class="lc__tab-i" aria-hidden="true">04</span><span>Certify</span>
+        </button>
+        <span class="lc__tab-pill" id="lcPill" aria-hidden="true"></span>
+      </div>
+
+      <div class="lc__body">
+
+        <!-- Diagram -->
+        <div class="lc__stage" id="lcStage">
+          <svg class="lc__wires" id="lcWires" aria-hidden="true"><defs>
+            <linearGradient id="wireGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%"  stop-color="var(--violet)"/>
+              <stop offset="100%" stop-color="var(--teal)"/>
+            </linearGradient>
+          </defs></svg>
+
+          <div class="lc__col" data-col="source">
+            <span class="lc__col-h">Source of truth</span>
+            <div class="node" data-node="hr">
+              <span class="node__ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 12.4a3.9 3.9 0 1 0 0-7.8 3.9 3.9 0 0 0 0 7.8z"/><path d="M4.6 20a7.4 7.4 0 0 1 14.8 0"/></svg>
+              </span>
+              <span class="node__t">HR system</span>
+              <span class="node__s">Identity record</span>
+            </div>
+          </div>
+
+          <div class="lc__col" data-col="platform">
+            <span class="lc__col-h">Governance platform</span>
+            <div class="node node--hero" data-node="iga">
+              <span class="node__ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2.8l7.4 3.1v5.4c0 4.4-3 8.3-7.4 9.9-4.4-1.6-7.4-5.5-7.4-9.9V5.9z"/><path d="M9.2 12.1l2 2 3.6-3.9"/></svg>
+              </span>
+              <span class="node__t">RSA IG&amp;L</span>
+              <span class="node__s">Policy, roles, evidence</span>
+              <span class="node__pulse" aria-hidden="true"></span>
+            </div>
+            <div class="node node--sm" data-node="pam">
+              <span class="node__ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="4.4" y="10.4" width="15.2" height="9.6" rx="2.2"/><path d="M8.2 10.4V7.6a3.8 3.8 0 0 1 7.6 0v2.8"/></svg>
+              </span>
+              <span class="node__t">One Identity Safeguard</span>
+              <span class="node__s">Privileged access vault</span>
+            </div>
+          </div>
+
+          <div class="lc__col" data-col="targets">
+            <span class="lc__col-h">Connected systems</span>
+            <div class="node node--target" data-node="ad">
+              <span class="node__t">Active Directory</span>
+              <span class="pips" data-pips="ad" aria-hidden="true"></span>
+            </div>
+            <div class="node node--target" data-node="entra">
+              <span class="node__t">Microsoft Entra ID</span>
+              <span class="pips" data-pips="entra" aria-hidden="true"></span>
+            </div>
+            <div class="node node--target" data-node="sap">
+              <span class="node__t">SAP</span>
+              <span class="pips" data-pips="sap" aria-hidden="true"></span>
+            </div>
+            <div class="node node--target" data-node="apps">
+              <span class="node__t">30+ applications</span>
+              <span class="pips" data-pips="apps" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Narrative panels -->
+        <div class="lc__panels">
+          <div class="lc__panel is-active" role="tabpanel" id="panel-joiner" aria-labelledby="tab-joiner" data-stage="joiner">
+            <h3 class="lc__h">A new identity arrives</h3>
+            <ol class="lc__steps">
+              <li>The HR system creates the identity record. That is the only place a person is born.</li>
+              <li>RSA IG&amp;L collects it, resolves the person to a role, and applies birthright entitlements under RBAC.</li>
+              <li>Accounts provision automatically into Active Directory, Microsoft Entra ID, SAP and the rest of the connected estate.</li>
+              <li>Anything privileged is requested separately and vaulted in One Identity Safeguard rather than granted as standing access.</li>
+            </ol>
+            <p class="lc__out"><span>Result</span> Day-one access without a ticket queue behind it.</p>
+          </div>
+
+          <div class="lc__panel" role="tabpanel" id="panel-mover" aria-labelledby="tab-mover" data-stage="mover" hidden>
+            <h3 class="lc__h">The role changes</h3>
+            <ol class="lc__steps">
+              <li>A transfer or promotion lands in the HR feed and triggers the mover workflow.</li>
+              <li>Entitlements are recalculated against the new role. What the old role justified comes off, rather than being layered under the new grants.</li>
+              <li>Segregation of duties checks run against the resulting combination before anything is committed.</li>
+              <li>Connected systems reconcile, and the whole change is captured as audit evidence.</li>
+            </ol>
+            <p class="lc__out"><span>Result</span> Access reflects the current job, not the whole career history.</p>
+          </div>
+
+          <div class="lc__panel" role="tabpanel" id="panel-leaver" aria-labelledby="tab-leaver" data-stage="leaver" hidden>
+            <h3 class="lc__h">The identity leaves</h3>
+            <ol class="lc__steps">
+              <li>Termination is picked up from the HR source of truth the moment it is recorded.</li>
+              <li>Deprovisioning fires across every connected application at once, not application by application.</li>
+              <li>Privileged credentials are rotated and returned to the vault, closing the route that outlives the account.</li>
+              <li>Standing access for terminated users is eliminated, which is the first control an auditor tests.</li>
+            </ol>
+            <p class="lc__out"><span>Result</span> No standing access left behind after exit.</p>
+          </div>
+
+          <div class="lc__panel" role="tabpanel" id="panel-certify" aria-labelledby="tab-certify" data-stage="certify" hidden>
+            <h3 class="lc__h">Prove it to the auditors</h3>
+            <ol class="lc__steps">
+              <li>Certification campaigns launch on a schedule across 10+ business units.</li>
+              <li>Managers and application owners review what their people actually hold, in the systems that hold it.</li>
+              <li>Revocation decisions flow straight back into the platform as automated remediation, not a spreadsheet handed to an operations team.</li>
+              <li>5+ recertification controls that used to be manual now run automatically, capturing SOX evidence as they go.</li>
+            </ol>
+            <p class="lc__out"><span>Result</span> Audit-ready as a side effect of running normally.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lc__foot">
+        <button class="chip-btn" id="lcPlay" type="button" aria-pressed="true">
+          <span class="chip-btn__i" aria-hidden="true"></span>
+          <span id="lcPlayTxt">Pause walkthrough</span>
+        </button>
+        <p class="note">Illustration of the workflows described in the experience below. Not a live system.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────  GOVERNANCE  ─────────────────────────── -->
+<section class="sec" id="governance">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="sec__num">03</span>
+      <h2 class="sec__title">Governance, measured</h2>
+      <p class="sec__sub">
+        Every figure here is an outcome recorded in the roles below. The visualization is
+        illustrative; the numbers are not.
+      </p>
+    </header>
+
+    <div class="gov reveal" data-d="1">
+
+      <div class="gov__tiles">
+        <div class="gov__tile">
+          <span class="gov__n" data-count="10000" data-suffix="+" data-format="k">0</span>
+          <span class="gov__l">Users under governance</span>
+        </div>
+        <div class="gov__tile">
+          <span class="gov__n" data-count="30" data-suffix="+">0</span>
+          <span class="gov__l">Integrated applications</span>
+        </div>
+        <div class="gov__tile">
+          <span class="gov__n" data-count="10" data-suffix="+">0</span>
+          <span class="gov__l">Business units covered</span>
+        </div>
+        <div class="gov__tile">
+          <span class="gov__n" data-count="5" data-suffix="+">0</span>
+          <span class="gov__l">Manual controls automated</span>
+        </div>
+      </div>
+
+      <div class="gov__panels">
+
+        <div class="gov__panel">
+          <h3 class="gov__h">What the automation moved</h3>
+
+          <div class="meter" data-to="60">
+            <div class="meter__top">
+              <span class="meter__name">Recurring identity-related incidents</span>
+              <span class="meter__val"><span class="meter__num" data-count="60" data-suffix="%">0</span> lower</span>
+            </div>
+            <div class="meter__track">
+              <span class="meter__fill meter__fill--drop"></span>
+              <span class="meter__ghost"></span>
+            </div>
+            <p class="meter__why">Root-cause analysis on access and infrastructure incidents, then preventive controls built from what it found.</p>
+          </div>
+
+          <div class="meter" data-to="80">
+            <div class="meter__top">
+              <span class="meter__name">Manual operational workload</span>
+              <span class="meter__val"><span class="meter__num" data-count="80" data-suffix="%">0</span> lower</span>
+            </div>
+            <div class="meter__track">
+              <span class="meter__fill meter__fill--drop"></span>
+              <span class="meter__ghost"></span>
+            </div>
+            <p class="meter__why">Automated security risk identification and remediation workflows across the managed applications, cutting response time for SOC and vendor teams.</p>
+          </div>
+        </div>
+
+        <div class="gov__panel">
+          <div class="gov__panel-head">
+            <h3 class="gov__h">Recertification controls</h3>
+            <div class="switch" role="group" aria-label="Control mode">
+              <button class="switch__b" id="modeManual" type="button" aria-pressed="false">Manual</button>
+              <button class="switch__b is-on" id="modeAuto" type="button" aria-pressed="true">Automated</button>
+              <span class="switch__pill" id="switchPill" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <ul class="ctrl" id="ctrlList">
+            <li class="ctrl__row" data-i="0"><span class="ctrl__name">Recertification control 01</span><span class="ctrl__state"></span></li>
+            <li class="ctrl__row" data-i="1"><span class="ctrl__name">Recertification control 02</span><span class="ctrl__state"></span></li>
+            <li class="ctrl__row" data-i="2"><span class="ctrl__name">Recertification control 03</span><span class="ctrl__state"></span></li>
+            <li class="ctrl__row" data-i="3"><span class="ctrl__name">Recertification control 04</span><span class="ctrl__state"></span></li>
+            <li class="ctrl__row" data-i="4"><span class="ctrl__name">Recertification control 05</span><span class="ctrl__state"></span></li>
+          </ul>
+
+          <p class="gov__foot" id="ctrlFoot">
+            Designed with internal audit and external SOX compliance teams so the control runs
+            itself and files its own evidence.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────  EXPERIENCE  ─────────────────────────── -->
+<section class="sec sec--tint" id="experience">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="sec__num">04</span>
+      <h2 class="sec__title">Experience</h2>
+      <p class="sec__sub">Five years, three roles, two companies. Open a role to read the detail.</p>
+    </header>
+
+    <div class="tl">
+      <span class="tl__rail" aria-hidden="true"><span class="tl__rail-fill" id="railFill"></span></span>
+
+      <article class="job is-open reveal">
+        <span class="job__dot" aria-hidden="true"></span>
+        <button class="job__head" type="button" aria-expanded="true" aria-controls="job-nouryon">
+          <span class="job__when">Sep 2023 <i aria-hidden="true">→</i> Present</span>
+          <span class="job__role">Application Manager, Identity &amp; Access Management</span>
+          <span class="job__org">Nouryon <i aria-hidden="true">·</i> Navi Mumbai, India</span>
+          <span class="job__chev" aria-hidden="true"></span>
+        </button>
+        <div class="job__body" id="job-nouryon">
+          <div class="job__inner">
+            <ul class="job__list">
+              <li>Own end-to-end IAM and PAM development and operations across RSA IG&amp;L and One Identity, governing identity lifecycle and privileged access for <b>10,000+ enterprise users</b> across <b>30+ integrated applications</b> including Active Directory, Microsoft Entra ID and SAP enterprise applications.</li>
+              <li>Designed and deployed end-to-end identity lifecycle workflows (joiner-mover-leaver) and access certification campaigns across <b>10+ business units</b>, automating provisioning and deprovisioning and eliminating standing access for terminated users.</li>
+              <li>Built and manage connectors using REST APIs, SOAP/WSDL, SCIM, LDAP and DB/JDBC integrations across Active Directory, Entra ID, SAP and other systems feeding the IGA platform.</li>
+              <li>Partnered with internal audit and external SOX compliance teams to design automated control measures, <b>automating 5+ previously manual recertification controls</b> and keeping regulatory alignment continuous rather than periodic.</li>
+              <li>Configured and manage One Identity Safeguard for privileged account management, credential vaulting and least-privilege enforcement across critical infrastructure, reducing standing privileged access risk across the managed environment.</li>
+              <li>Manage end-to-end installations, patching, migration and version upgrades for RSA IG&amp;L, including post-deployment customizations and platform stability.</li>
+              <li>Built technical reporting frameworks for access analytics, security event tracking and risk metrics, giving IT and CISO leadership the basis for data-driven governance decisions.</li>
+              <li>Perform root-cause analysis on access and infrastructure incidents, implementing preventive controls that reduced recurring identity-related incidents by <b>60%</b>.</li>
+              <li>Automated security risk identification and remediation workflows across managed applications, reducing manual operational workload by <b>80%</b> and accelerating response time for SOC and external vendor teams.</li>
+              <li>Collaborate with project teams, vendors and business stakeholders to integrate new applications into the IGA platform, aligning access models with RBAC and least-privilege principles.</li>
+            </ul>
+            <div class="job__tags">
+              <span>RSA IG&amp;L</span><span>One Identity Safeguard</span><span>Microsoft Entra ID</span>
+              <span>Active Directory</span><span>SAP</span><span>SOX</span><span>RBAC</span><span>SCIM</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="job reveal" data-d="1">
+        <span class="job__dot" aria-hidden="true"></span>
+        <button class="job__head" type="button" aria-expanded="false" aria-controls="job-cap-ac">
+          <span class="job__when">Apr 2023 <i aria-hidden="true">→</i> Aug 2023</span>
+          <span class="job__role">Associate Consultant, Cybersecurity</span>
+          <span class="job__org">Capgemini <i aria-hidden="true">·</i> Mumbai, India</span>
+          <span class="job__chev" aria-hidden="true"></span>
+        </button>
+        <div class="job__body" id="job-cap-ac" hidden>
+          <div class="job__inner">
+            <ul class="job__list">
+              <li>Elevated to lead end-to-end IGA delivery for global manufacturing clients, owning RSA IG&amp;L workflow architecture design, access certifications and enterprise integrations.</li>
+              <li>Developed IAM workflows, custom reports and automation scripts to optimize access governance and cut manual effort across recurring operational tasks.</li>
+              <li>Engineered entitlement collection and access provisioning optimizations across hybrid environments, reducing certification cycle time for business-critical application portfolios.</li>
+              <li>Provided L2 operational support for incidents, holding SLA compliance and minimizing downtime for business-critical applications.</li>
+              <li>Mentored <b>10+ team members</b> on IAM components, tools, processes and workflows, accelerating onboarding and improving team-wide delivery quality.</li>
+            </ul>
+            <div class="job__tags">
+              <span>RSA IG&amp;L</span><span>Workflow architecture</span><span>Entitlement management</span>
+              <span>Access certifications</span><span>Mentoring</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="job reveal" data-d="2">
+        <span class="job__dot" aria-hidden="true"></span>
+        <button class="job__head" type="button" aria-expanded="false" aria-controls="job-cap-sa">
+          <span class="job__when">Aug 2021 <i aria-hidden="true">→</i> Apr 2023</span>
+          <span class="job__role">Senior Analyst, Cybersecurity</span>
+          <span class="job__org">Capgemini <i aria-hidden="true">·</i> Mumbai, India</span>
+          <span class="job__chev" aria-hidden="true"></span>
+        </button>
+        <div class="job__body" id="job-cap-sa" hidden>
+          <div class="job__inner">
+            <ul class="job__list">
+              <li>Executed RSA IG&amp;L operations supporting <b>2 global enterprise clients</b> after completing Capgemini's selective Cybersecurity Premier Talent program, covering cybersecurity fundamentals, ethical hacking and Windows/Linux system administration.</li>
+              <li>Operated the RSA IG&amp;L platform for global clients: daily health checks, L1/L2 troubleshooting and incident resolution within SLA.</li>
+              <li>Conducted IAM security risk assessments, identifying entitlement risks and segregation-of-duties violations and driving remediation through governance workflows.</li>
+            </ul>
+            <div class="job__tags">
+              <span>RSA IG&amp;L</span><span>SoD analysis</span><span>Risk assessment</span>
+              <span>L1/L2 operations</span><span>Windows / Linux</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────  STACK  ────────────────────────────── -->
+<section class="sec" id="stack">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="sec__num">05</span>
+      <h2 class="sec__title">The stack</h2>
+      <p class="sec__sub">Filter by area, then pick anything to see what I did with it.</p>
+    </header>
+
+    <div class="stack reveal" data-d="1">
+      <div class="stack__filters" id="stackFilters" role="group" aria-label="Filter skills by area">
+        <button class="filt is-on" type="button" data-cat="all" aria-pressed="true">All</button>
+        <button class="filt" type="button" data-cat="iga"    aria-pressed="false">Identity governance</button>
+        <button class="filt" type="button" data-cat="pam"    aria-pressed="false">Privileged access</button>
+        <button class="filt" type="button" data-cat="dir"    aria-pressed="false">Cloud &amp; directory</button>
+        <button class="filt" type="button" data-cat="int"    aria-pressed="false">Integrations</button>
+        <button class="filt" type="button" data-cat="sec"    aria-pressed="false">Security &amp; compliance</button>
+        <button class="filt" type="button" data-cat="auto"   aria-pressed="false">Automation</button>
+        <button class="filt" type="button" data-cat="sys"    aria-pressed="false">Systems</button>
+      </div>
+
+      <div class="stack__body">
+        <div class="stack__chips" id="stackChips"></div>
+        <aside class="stack__detail" id="stackDetail" aria-live="polite"></aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────  EDUCATION  ──────────────────────────── -->
+<section class="sec sec--tint" id="education">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="sec__num">06</span>
+      <h2 class="sec__title">Education and before</h2>
+    </header>
+
+    <div class="edu">
+      <article class="edu__main card reveal">
+        <span class="edu__when">Jun 2017 <i aria-hidden="true">→</i> Jul 2021</span>
+        <h3 class="edu__deg">Bachelor of Technology, First Class</h3>
+        <p class="edu__org">National Institute of Technology, Durgapur<br><span>Durgapur, West Bengal, India</span></p>
+        <span class="card__glow" aria-hidden="true"></span>
+      </article>
+
+      <div class="edu__side">
+        <article class="mini reveal" data-d="1">
+          <span class="mini__k">Research</span>
+          <p class="mini__p"><b>INSA Summer Research Fellowship</b>, a fully funded internship at IIT Bombay, Summer 2019.</p>
+        </article>
+        <article class="mini reveal" data-d="2">
+          <span class="mini__k">Research</span>
+          <p class="mini__p">Selected for a <b>research internship at TU Wien, Austria</b>, Summer 2020, conducted remotely due to COVID.</p>
+        </article>
+        <article class="mini reveal" data-d="3">
+          <span class="mini__k">Leadership</span>
+          <p class="mini__p"><b>Vice Chair, IEEE Student Branch</b> (2018 to 2021). Led 50+ executive committee members and organized TechX 2020, a global technology conference.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────  CONTACT  ───────────────────────────── -->
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <div class="contact__card reveal">
+      <span class="contact__glow" aria-hidden="true"></span>
+      <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Get in touch</p>
+      <h2 class="contact__h">If your access model needs an owner,<br>I would like to hear about it.</h2>
+      <p class="contact__p">
+        Happiest in the space where governance design, platform engineering and audit meet.
+        Mumbai based, and open to conversations anywhere.
+      </p>
+
+      <div class="contact__links">
+        <a class="clink magnet" id="mailLink" href="#" data-u="rohanchoudhury.ce" data-d="gmail.com">
+          <span class="clink__k">Email</span>
+          <span class="clink__v" id="mailText">Loading…</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="clink__i"><path d="M7 17L17 7m0 0H8.5M17 7v8.5"/></svg>
+        </a>
+        <a class="clink magnet" href="https://www.linkedin.com/in/rohancy10/" target="_blank" rel="noopener noreferrer">
+          <span class="clink__k">LinkedIn</span>
+          <span class="clink__v">/in/rohancy10</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="clink__i"><path d="M7 17L17 7m0 0H8.5M17 7v8.5"/></svg>
+        </a>
+        <a class="clink magnet" href="assets/Rohan_Choudhury_IAM_Resume.pdf" download>
+          <span class="clink__k">Résumé</span>
+          <span class="clink__v">PDF, one page</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="clink__i"><path d="M12 3v12m0 0l-4.2-4.2M12 15l4.2-4.2M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></svg>
+        </a>
+        <div class="clink clink--static">
+          <span class="clink__k">Based in</span>
+          <span class="clink__v">Mumbai, India</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <span>© <span id="yr">2026</span> Rohan Choudhury</span>
+    <span class="foot__mid">Built by hand. No trackers, no cookies, no analytics.</span>
+    <a href="#top" class="foot__top">Back to top <i aria-hidden="true">↑</i></a>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
