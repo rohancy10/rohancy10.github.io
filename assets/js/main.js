@@ -695,58 +695,6 @@
       } else { meters.forEach(fill); }
     }
 
-    /* manual / automated switch */
-    var list = $('#ctrlList');
-    var bMan = $('#modeManual');
-    var bAut = $('#modeAuto');
-    var spill = $('#switchPill');
-    var foot = $('#ctrlFoot');
-    if (!list || !bMan || !bAut) return;
-
-    var TXT = {
-      manual: 'Reviewed by hand, evidence assembled after the fact and chased down at audit time.',
-      auto:   'Designed with internal audit and external SOX compliance teams so the control runs itself and files its own evidence.'
-    };
-
-    function movePill(btn) {
-      if (!spill) return;
-      spill.style.width = btn.offsetWidth + 'px';
-      spill.style.transform = 'translateX(' + (btn.offsetLeft - 3) + 'px)';
-    }
-
-    function set(mode) {
-      var auto = mode === 'auto';
-      list.classList.toggle('is-auto', auto);
-      list.classList.toggle('is-manual', !auto);
-      bAut.classList.toggle('is-on', auto);
-      bMan.classList.toggle('is-on', !auto);
-      bAut.setAttribute('aria-pressed', String(auto));
-      bMan.setAttribute('aria-pressed', String(!auto));
-      movePill(auto ? bAut : bMan);
-      if (foot) foot.textContent = auto ? TXT.auto : TXT.manual;
-
-      $$('.ctrl__row', list).forEach(function (row, i) {
-        var st = row.querySelector('.ctrl__state');
-        setTimeout(function () {
-          if (st) st.textContent = auto ? 'Automated' : 'Manual';
-          row.style.transform = 'translateX(' + (auto ? 3 : -3) + 'px)';
-          setTimeout(function () { row.style.transform = ''; }, 220);
-        }, i * (reduced.matches ? 0 : 70));
-      });
-    }
-
-    bMan.addEventListener('click', function () { set('manual'); });
-    bAut.addEventListener('click', function () { set('auto'); });
-    window.addEventListener('resize', function () {
-      movePill(list.classList.contains('is-auto') ? bAut : bMan);
-    });
-
-    set('auto');
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () {
-        movePill(list.classList.contains('is-auto') ? bAut : bMan);
-      });
-    }
   })();
 
   /* ─────────────────────  9. Experience accordion  ────────────────── */
@@ -800,6 +748,17 @@
     var detail   = $('#stackDetail');
     var filters  = $$('#stackFilters .filt');
     if (!chipHost || !detail) return;
+
+    /* Shown for skills the resume lists without tying to one engagement. */
+    var CTX = {
+      iga:  'Core identity governance ground, applied across the certification, lifecycle and role work in my roles below.',
+      pam:  'Part of the privileged access picture around the One Identity Safeguard deployment I run.',
+      dir:  'Directory and cloud identity groundwork underneath the platforms and connectors I maintain.',
+      int:  'Integration surface I work across when connecting enterprise applications to the governance platform.',
+      sec:  'Security and compliance ground I work within across SOX-regulated global enterprise environments.',
+      auto: 'Scripting and automation I use across platform operations, reporting and workflow build.',
+      sys:  'System administration underneath the identity platforms I operate.'
+    };
 
     var CAT = {
       iga:  'Identity governance',
@@ -993,6 +952,7 @@
     var expanded = false;
     function syncClamp() {
       chipHost.classList.remove('is-clamped');
+      if (window.innerWidth > 900) { more.hidden = true; return; }
       if (expanded) {
         more.hidden = false;
         more.innerHTML = '<span class="chip-btn__i" aria-hidden="true"></span>Show fewer';
@@ -1019,8 +979,8 @@
                      '</em><br>' + esc(r[2]) + '</div></div>';
             }).join('') +
           '</div></div>'
-        : '<div class="det__where"><span class="det__k">Where I used it</span>' +
-          '<p class="det__empty">Listed among my core competencies. The résumé does not tie it to a specific engagement, so I am not going to claim one here.</p></div>';
+        : '<div class="det__where"><span class="det__k">In practice</span>' +
+          '<p class="det__empty">' + esc(CTX[s.c] || CAT[s.c]) + '</p></div>';
 
       detail.innerHTML =
         '<div class="det">' +

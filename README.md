@@ -27,9 +27,10 @@ starting with an underscore.
 3. **Overview**, the engineer / operate / govern framing
 4. **Lifecycle**, an interactive joiner-mover-leaver-certify walkthrough with an animated
    diagram that provisions, changes, revokes and reviews access across the connected systems
-5. **Governance**, animated outcome meters and a manual-versus-automated control toggle
+5. **Governance**, the headline figures with outcome meters that fill on scroll
 6. **Experience**, a scroll-filled timeline with expandable roles
-7. **Stack**, 41 filterable skills; picking one shows where it was used and in which role
+7. **Stack**, 41 filterable skills; picking one shows what it is and, where the résumé
+   supports it, which roles it was used in
 8. **Education**, degree plus the research fellowships and IEEE leadership
 9. **Contact**
 
