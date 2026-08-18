@@ -45,45 +45,36 @@ python3 -m http.server 4188 --directory ~/Claude/portfolio-site
 
 Then open http://localhost:4188.
 
-## Publishing to GitHub Pages
+## Where it is deployed
 
-### 1. Set the site URL
+Live at **https://rohancy10.github.io** from this repository, branch `main`, folder root.
+Because the repository is named `rohancy10.github.io`, GitHub Pages publishes it
+automatically; there is no workflow file and no Pages setting to maintain.
 
-The canonical link, Open Graph tags, JSON-LD and sitemap all point at
-`https://rohancy10.github.io`. Change that to wherever you actually publish:
-
-```bash
-cd ~/Claude/portfolio-site && grep -rl "rohancy10.github.io" --include="*.html" --include="*.xml" --include="*.txt" . | xargs sed -i '' "s|rohancy10.github.io|YOUR-USERNAME.github.io|g"
-```
-
-### 2. Create the repository
-
-Two options:
-
-- **User site**, served at `https://YOUR-USERNAME.github.io/`. Name the repository exactly
-  `YOUR-USERNAME.github.io`. This is the cleaner URL and the one to pick.
-- **Project site**, served at `https://YOUR-USERNAME.github.io/REPO-NAME/`. Any repository
-  name works. All asset paths here are relative, so the site still functions, but the
-  subfolder shows in the URL.
-
-Create it empty on github.com, without a README or .gitignore.
-
-### 3. Push
+To push a change:
 
 ```bash
-cd ~/Claude/portfolio-site && git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO.git && git push -u origin main
+cd ~/Claude/portfolio-site && git add -A && git commit -m "what changed" && git push
 ```
 
-### 4. Turn on Pages
+Pages rebuilds on its own, usually within a minute. A hard refresh (Cmd+Shift+R) clears the
+CDN cache if the old version lingers.
 
-In the repository: **Settings → Pages → Build and deployment → Source: Deploy from a
-branch**, branch `main`, folder `/ (root)`. Save. The first build takes a minute or two.
+Authentication runs through the GitHub CLI acting as a git credential helper, so there is no
+token or SSH key to rotate. `gh` lives at `~/.local/bin/gh`; if a terminal says
+`command not found: gh`, that shell started before `~/.local/bin` was added to PATH, so open
+a new one or call it by full path.
 
-### 5. Custom domain, optional
+### Custom domain, optional
 
 If you buy a domain later, add a file named `CNAME` containing just the domain
 (`rohanchoudhury.com`, no protocol or trailing slash), point an ALIAS or four A records at
-GitHub's IPs, then set the domain under Settings → Pages and tick **Enforce HTTPS**.
+GitHub's IPs, then set the domain under Settings → Pages and tick **Enforce HTTPS**. The
+canonical link, Open Graph tags and sitemap would need the new domain too:
+
+```bash
+cd ~/Claude/portfolio-site && grep -rl "rohancy10.github.io" --include="*.html" --include="*.xml" --include="*.txt" . | xargs sed -i '' "s|https://rohancy10.github.io|https://yournewdomain.com|g"
+```
 
 ## Updating the résumé
 
