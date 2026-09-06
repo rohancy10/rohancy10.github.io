@@ -502,7 +502,7 @@
       { n: 'Identity Threat Detection & Response', c: 'sec',
         d: 'Treating identity itself as an attack surface worth monitoring, not just a gate to pass through.', w: [] },
       { n: 'ISO 27001', c: 'sec',
-        d: 'The information security management framework enterprise programmes get measured against.', w: [] },
+        d: 'The information security management framework enterprise programs get measured against.', w: [] },
       { n: 'ITIL v4', c: 'sec',
         d: 'Service management practice for how change, incident and problem work actually run day to day.', w: [] },
 
