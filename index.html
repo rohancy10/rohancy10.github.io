@@ -316,8 +316,8 @@
       <span class="sec__num">02</span>
       <h2 class="sec__title">How I work</h2>
       <p class="sec__sub">
-        The joiner-mover-leaver workflows and certification campaigns behind those numbers.
-        Select a stage.
+        The work behind those numbers, stage by stage, and how I approach each one.
+        Select one.
       </p>
     </header>
 
@@ -334,6 +334,12 @@
         </button>
         <button class="lc__tab" role="tab" id="tab-certify" aria-selected="false" aria-controls="panel-certify" data-stage="certify" tabindex="-1">
           <span class="lc__tab-i" aria-hidden="true">04</span><span>Certify</span>
+        </button>
+        <button class="lc__tab" role="tab" id="tab-onboard" aria-selected="false" aria-controls="panel-onboard" data-stage="onboard" tabindex="-1">
+          <span class="lc__tab-i" aria-hidden="true">05</span><span>Onboard</span>
+        </button>
+        <button class="lc__tab" role="tab" id="tab-operate" aria-selected="false" aria-controls="panel-operate" data-stage="operate" tabindex="-1">
+          <span class="lc__tab-i" aria-hidden="true">06</span><span>Operate</span>
         </button>
       </div>
 
@@ -388,50 +394,72 @@
           <div class="lc__panel is-active" role="tabpanel" id="panel-joiner" aria-labelledby="tab-joiner" data-stage="joiner">
             <h3 class="lc__h">A new identity arrives</h3>
             <ol class="lc__steps">
-              <li>The HR system creates the identity record. That is the only place a person is born.</li>
-              <li>RSA IG&amp;L collects it, resolves the person to a role, and applies birthright entitlements under RBAC.</li>
-              <li>Accounts provision automatically into Active Directory, Microsoft Entra ID, SAP and the rest of the connected estate.</li>
-              <li>Anything privileged is requested separately and vaulted in One Identity Safeguard rather than granted as standing access.</li>
+              <li>I keep the HR system as the only place a person can be created. Everything downstream is derived from it, never hand-made in a target system.</li>
+              <li>I map the person to a role and let RBAC decide the birthright entitlements, so day-one access is a policy decision rather than a ticket someone has to chase.</li>
+              <li>The workflow provisions into Active Directory, Entra ID, SAP and the rest of the connected estate without anyone touching a console.</li>
+              <li>Privileged access is deliberately excluded here. It is requested separately and vaulted in Safeguard, so nobody starts their first day holding standing admin rights.</li>
             </ol>
-            <p class="lc__out"><span>Result</span> Day-one access without a ticket queue behind it.</p>
+            <p class="lc__out"><span>Result</span> Provisioning automated across 10+ business units.</p>
           </div>
 
           <div class="lc__panel" role="tabpanel" id="panel-mover" aria-labelledby="tab-mover" data-stage="mover" hidden>
             <h3 class="lc__h">The role changes</h3>
             <ol class="lc__steps">
-              <li>A transfer or promotion lands in the HR feed and triggers the mover workflow.</li>
-              <li>Entitlements are recalculated against the new role. What the old role justified comes off, rather than being layered under the new grants.</li>
-              <li>Segregation of duties checks run against the resulting combination before anything is committed.</li>
-              <li>Connected systems reconcile, and the whole change is captured as audit evidence.</li>
+              <li>Movers run off the same HR feed as joiners. A transfer is not a special case, it is the same pipeline with a different trigger.</li>
+              <li>Entitlements are recalculated against the new role, and what the old role justified comes off. This is the step that gets skipped most often, and it is why people quietly accumulate access for years.</li>
+              <li>Segregation of duties checks run against the resulting combination before anything is committed, rather than surfacing in a report months later.</li>
+              <li>Connected systems reconcile and the change is captured as audit evidence without anyone writing it down.</li>
             </ol>
-            <p class="lc__out"><span>Result</span> Access reflects the current job, not the whole career history.</p>
+            <p class="lc__out"><span>Result</span> Access reflects the current job, not the career history.</p>
           </div>
 
           <div class="lc__panel" role="tabpanel" id="panel-leaver" aria-labelledby="tab-leaver" data-stage="leaver" hidden>
             <h3 class="lc__h">The identity leaves</h3>
             <ol class="lc__steps">
-              <li>Termination is picked up from the HR source of truth the moment it is recorded.</li>
-              <li>Deprovisioning fires across every connected application at once, not application by application.</li>
-              <li>Privileged credentials are rotated and returned to the vault, closing the route that outlives the account.</li>
-              <li>Standing access for terminated users is eliminated, which is the first control an auditor tests.</li>
+              <li>Termination is driven off the HR feed, not off a manager remembering to raise a ticket. That single decision is what makes the control testable.</li>
+              <li>Deprovisioning fires across every connected application at once. Application-by-application cleanup is how orphaned accounts survive.</li>
+              <li>Privileged credentials are rotated and returned to the vault, because disabling an account does not help if a shared credential is already known.</li>
+              <li>Standing access for terminated users is the first thing an auditor tests, so it is the case I built the workflow around.</li>
             </ol>
-            <p class="lc__out"><span>Result</span> No standing access left behind after exit.</p>
+            <p class="lc__out"><span>Result</span> Standing access for terminated users eliminated.</p>
           </div>
 
           <div class="lc__panel" role="tabpanel" id="panel-certify" aria-labelledby="tab-certify" data-stage="certify" hidden>
             <h3 class="lc__h">Prove it to the auditors</h3>
             <ol class="lc__steps">
-              <li>Certification campaigns launch on a schedule across 10+ business units.</li>
-              <li>Managers and application owners review what their people actually hold, in the systems that hold it.</li>
-              <li>Revocation decisions flow straight back into the platform as automated remediation, not a spreadsheet handed to an operations team.</li>
-              <li>5+ recertification controls that used to be manual now run automatically, capturing SOX evidence as they go.</li>
+              <li>Campaigns run on a schedule across 10+ business units, reviewed by the managers and application owners who can actually judge whether the access is still justified.</li>
+              <li>Reviewers who cannot understand the question approve everything, so the review has to read in the language of the business rather than raw entitlement strings.</li>
+              <li>Revocations flow straight back into the platform as automated remediation, rather than a spreadsheet handed to an operations team to work through.</li>
+              <li>I designed the controls with internal audit and external SOX teams, so the evidence is captured while the campaign runs instead of reconstructed afterwards.</li>
             </ol>
-            <p class="lc__out"><span>Result</span> Audit-ready as a side effect of running normally.</p>
+            <p class="lc__out"><span>Result</span> 5+ previously manual recertification controls now run themselves.</p>
+          </div>
+
+          <div class="lc__panel" role="tabpanel" id="panel-onboard" aria-labelledby="tab-onboard" data-stage="onboard" hidden>
+            <h3 class="lc__h">A new application joins</h3>
+            <ol class="lc__steps">
+              <li>I work with the application team, the vendor and the business to establish what the access model actually is, then pick the integration that fits: REST, SOAP/WSDL, SCIM, LDAP, or straight into the database.</li>
+              <li>Entitlements are collected first and modeled second. Getting this wrong poisons every certification that follows, because reviewers end up approving things nobody can name.</li>
+              <li>The access model is aligned to RBAC and least privilege before go-live, not retrofitted after the first audit finding.</li>
+              <li>Then it joins the same lifecycle as everything else. A new application should not need a new process.</li>
+            </ol>
+            <p class="lc__out"><span>Result</span> 30+ applications integrated and under governance.</p>
+          </div>
+
+          <div class="lc__panel" role="tabpanel" id="panel-operate" aria-labelledby="tab-operate" data-stage="operate" hidden>
+            <h3 class="lc__h">Keep the platform standing</h3>
+            <ol class="lc__steps">
+              <li>I own the platform itself: installations, patching, migration and version upgrades of RSA IG&amp;L, including the customizations that have to survive each upgrade.</li>
+              <li>Incidents are worked to root cause rather than closed at the symptom, and the fix becomes a preventive control so the same thing stops recurring.</li>
+              <li>Reporting for access analytics, security event tracking and risk metrics means IT and CISO leadership can see the estate without asking me for a number.</li>
+              <li>Risk identification and remediation run automatically across the managed applications, which is where most of the manual load used to sit.</li>
+            </ol>
+            <p class="lc__out"><span>Result</span> 60% fewer recurring identity incidents, 80% less manual workload.</p>
           </div>
         </div>
       </div>
 
-      <p class="lc__foot note">Diagram of the workflows described above. Illustrative, not a live system.</p>
+      <p class="lc__foot note">Diagram of the work described above. Illustrative, not a live system.</p>
     </div>
   </div>
 </section>

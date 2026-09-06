@@ -394,7 +394,7 @@ b, strong { font-weight: 600; color: var(--ink); }
 .lc__tabs { display: flex; border-bottom: 1px solid var(--rule); overflow-x: auto; scrollbar-width: none; }
 .lc__tabs::-webkit-scrollbar { display: none; }
 .lc__tab {
-  position: relative; flex: 1 1 0; min-width: 8rem;
+  position: relative; flex: 1 1 0; min-width: 6.9rem;
   display: flex; align-items: center; justify-content: center; gap: .5rem;
   padding: .95rem 1rem; font-size: .875rem; font-weight: 550; color: var(--ink-3);
   border-right: 1px solid var(--rule); transition: color .2s var(--ease), background .2s var(--ease);

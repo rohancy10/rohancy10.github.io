@@ -32,8 +32,11 @@ starting with an underscore.
 2. **Impact** — the four headline outcomes, each with the work that produced it
 3. **Experience** — scroll-filled timeline, expandable roles, every bullet leading with the
    result rather than the activity
-4. **How I work** — the joiner-mover-leaver-certify diagram. Selecting a stage settles the
-   diagram into what that stage leaves behind; nothing animates on a loop
+4. **How I work** — six stages covering the full remit: joiner, mover, leaver, certify,
+   onboarding an application, and operating the platform. Written in the first person so
+   each step shows a decision rather than describing how IGA works in general, and each
+   stage closes on a documented outcome. Selecting a stage settles the diagram into what
+   that stage leaves behind; nothing animates on a loop
 5. **Skills** — 41 filterable skills; selecting one shows what it is and, where the résumé
    supports it, which roles it was used in
 6. **Education** — degree plus the research fellowships and IEEE leadership

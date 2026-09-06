@@ -175,14 +175,21 @@
     ];
 
     var STAGES = {
-      joiner:  { tone: '--grant',  cls: 'is-grant',  source: 'hr',
+      joiner:  { tone: '--grant',  cls: 'is-grant',  source: 'hr',  pip: 'grant',
                  key: [['on-grant', 'access granted']] },
-      mover:   { tone: '--change', cls: 'is-change', source: 'hr',
+      mover:   { tone: '--change', cls: 'is-change', source: 'hr',  pip: 'mover',
                  key: [['on-change', 'recalculated'], ['on-revoke', 'removed']] },
-      leaver:  { tone: '--revoke', cls: 'is-revoke', source: 'hr',
+      leaver:  { tone: '--revoke', cls: 'is-revoke', source: 'hr',  pip: 'revoke',
                  key: [['on-revoke', 'deprovisioned']] },
-      certify: { tone: '--accent', cls: 'is-review', source: null,
-                 key: [['on-review', 'under review'], ['on-revoke', 'revoked']] }
+      certify: { tone: '--accent', cls: 'is-review', source: null,  pip: 'certify',
+                 key: [['on-review', 'under review'], ['on-revoke', 'revoked']] },
+      onboard: { tone: '--accent', cls: 'is-review', source: null,  pip: 'collect',
+                 key: [['on-review', 'entitlements collected and modeled']] },
+      /* Operate is about the platform, not a flow through it, so the
+         connected systems stay neutral and only the platform lights up. */
+      operate: { tone: '--grant',  cls: '',          source: null,  pip: 'steady',
+                 targetsNeutral: true,
+                 key: [['on-grant', 'steady state']] }
     };
 
     var wires = [];
@@ -252,10 +259,13 @@
     }
 
     function pipClassFor(i) {
-      if (stageKey === 'mover')   return (i % 3 === 2) ? 'on-revoke' : 'on-change';
-      if (stageKey === 'certify') return (i % 4 === 3) ? 'on-revoke' : 'on-review';
-      if (stageKey === 'leaver')  return 'on-revoke';
-      return 'on-grant';
+      switch (STAGES[stageKey].pip) {
+        case 'mover':   return (i % 3 === 2) ? 'on-revoke' : 'on-change';
+        case 'certify': return (i % 4 === 3) ? 'on-revoke' : 'on-review';
+        case 'revoke':  return 'on-revoke';
+        case 'collect': return 'on-review';
+        default:        return 'on-grant';
+      }
     }
 
     /* Paint the finished state of the selected stage. Nothing animates
@@ -269,7 +279,9 @@
       });
       if (cfg.source) { var s = nodeEl(cfg.source); if (s) s.classList.add('is-hot'); }
       var iga = nodeEl('iga'); if (iga) iga.classList.add('is-hot');
-      $$('.node--target', stage).forEach(function (n) { n.classList.add(cfg.cls); });
+      if (!cfg.targetsNeutral && cfg.cls) {
+        $$('.node--target', stage).forEach(function (n) { n.classList.add(cfg.cls); });
+      }
 
       wires.forEach(function (w) { w.live.style.stroke = tone; });
 
