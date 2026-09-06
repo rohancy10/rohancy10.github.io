@@ -4,13 +4,18 @@ A single-page portfolio built from the August 2026 IAM résumé. Static HTML, CS
 JavaScript with no build step, no framework and no external requests, so GitHub Pages
 serves it as-is.
 
+The design is deliberately restrained: warm off-white ground, deep navy ink, a single teal
+accent, hairline rules, no gradients or glow. The audience is enterprise security leads,
+Big 4 and BFSI recruiters, who read restraint and evidence as credibility. Motion exists
+only where it aids comprehension.
+
 ## What is in here
 
 ```
 index.html                  the whole page
 assets/css/style.css        design system, layout, responsive rules
 assets/js/main.js           every interaction (no dependencies)
-assets/fonts/*.woff2        Inter and Space Grotesk, self-hosted
+assets/fonts/*.woff2        Inter and Source Serif 4, self-hosted
 assets/img/favicon.svg      tab icon
 assets/img/og-image.png     link preview card, 1200x630
 assets/Rohan_Choudhury_IAM_Resume.pdf
@@ -22,20 +27,21 @@ starting with an underscore.
 
 ## Sections
 
-1. **Hero** with a live identity-network canvas
-2. **Metrics** counting up from the résumé figures
-3. **Overview**, the engineer / operate / govern framing
-4. **Lifecycle**, an interactive joiner-mover-leaver-certify walkthrough with an animated
-   diagram that provisions, changes, revokes and reviews access across the connected systems
-5. **Governance**, the headline figures with outcome meters that fill on scroll
-6. **Experience**, a scroll-filled timeline with expandable roles
-7. **Stack**, 41 filterable skills; picking one shows what it is and, where the résumé
+1. **Hero** — availability, the value proposition with its numbers inline, target roles,
+   location and relocation stance, plus a facts panel (current role, platforms, education)
+2. **Impact** — the four headline outcomes, each with the work that produced it
+3. **Experience** — scroll-filled timeline, expandable roles, every bullet leading with the
+   result rather than the activity
+4. **How I work** — the joiner-mover-leaver-certify diagram. Selecting a stage settles the
+   diagram into what that stage leaves behind; nothing animates on a loop
+5. **Skills** — 41 filterable skills; selecting one shows what it is and, where the résumé
    supports it, which roles it was used in
-8. **Education**, degree plus the research fellowships and IEEE leadership
-9. **Contact**
+6. **Education** — degree plus the research fellowships and IEEE leadership
+7. **Contact**
 
-Everything on the page traces back to a line in the résumé. The lifecycle diagram and the
-governance panel are labelled as illustrations of documented work, not live system data.
+Everything on the page traces back to a line in the résumé. Bullets are reordered so the
+outcome leads, but no claim is added. The lifecycle diagram is labelled as an illustration
+of documented work, not live system data.
 
 ## Running it locally
 
@@ -86,10 +92,13 @@ the page copy needs updating too, since every claim on the page comes from it.
 
 - Fonts are self-hosted, so the page makes zero third-party requests. No trackers, no
   analytics, no cookies, nothing to disclose in a privacy notice.
-- Dark is the default; the theme follows the operating system and the toggle overrides it,
-  persisted in `localStorage`.
-- `prefers-reduced-motion` is honoured throughout. The lifecycle diagram renders its
-  finished state instead of animating, and the walkthrough does not autoplay.
+- Light is the default for everyone, because the light design is the product. Dark is
+  opt-in through the toggle and remembered in `localStorage` from then on.
+- `prefers-reduced-motion` is honoured throughout, though there is little to suppress:
+  the only motion is short scroll fades, the counters, and the timeline rail.
+- The hero, contact card and JSON-LD all carry the job-search signals: open to IAM
+  engineering roles, the four target titles, and the relocation stance. Remove them from
+  `index.html` when the search is over.
 - The email address is assembled in JavaScript rather than sitting in the markup, which
   stops the simplest address scrapers.
 - Without JavaScript the page still reads: a `<noscript>` block expands every accordion and

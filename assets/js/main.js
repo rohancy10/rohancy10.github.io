@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════════
    Rohan Choudhury · portfolio
-   No dependencies. Everything degrades if a piece is unsupported.
+   No dependencies. Motion only where it aids comprehension.
    ═══════════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -39,11 +39,10 @@
         e.target.classList.add('is-in');
         io.unobserve(e.target);
       });
-    }, { rootMargin: '0px 0px -9% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
 
-    // Hero rises immediately, everything else waits for scroll.
     $$('.rise').forEach(function (el) {
-      setTimeout(function () { el.classList.add('is-in'); }, 60);
+      setTimeout(function () { el.classList.add('is-in'); }, 40);
     });
     $$('.reveal').forEach(function (el) { io.observe(el); });
   })();
@@ -54,16 +53,17 @@
     if (!nums.length) return;
 
     function run(el) {
-      var target  = parseFloat(el.dataset.count) || 0;
-      var suffix  = el.dataset.suffix || '';
-      var dur     = reduced.matches ? 1 : 1500;
-      var start   = performance.now();
-
+      var target = parseFloat(el.dataset.count) || 0;
+      var suffix = el.dataset.suffix || '';
+      if (reduced.matches) {
+        el.textContent = target.toLocaleString('en-US') + suffix;
+        return;
+      }
+      var dur = 1100, start = performance.now();
       function frame(now) {
         var p = clamp((now - start) / dur, 0, 1);
         var eased = 1 - Math.pow(1 - p, 4);
-        var v = Math.round(target * eased);
-        el.textContent = v.toLocaleString('en-US') + (p === 1 ? suffix : '');
+        el.textContent = Math.round(target * eased).toLocaleString('en-US') + (p === 1 ? suffix : '');
         if (p < 1) requestAnimationFrame(frame);
       }
       requestAnimationFrame(frame);
@@ -73,39 +73,26 @@
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
-        run(e.target);
-        io.unobserve(e.target);
+        run(e.target); io.unobserve(e.target);
       });
-    }, { threshold: 0.5 });
+    }, { threshold: 0.45 });
     nums.forEach(function (el) { io.observe(el); });
   })();
 
   /* ─────────────────────────  4. Nav  ─────────────────────────────── */
   (function nav() {
-    var bar     = $('#nav');
-    var links   = $$('#navLinks > a');
-    var pill    = $('#navPill');
-    var burger  = $('#burger');
-    var menu    = $('#navLinks');
+    var bar    = $('#nav');
+    var links  = $$('#navLinks > a');
+    var burger = $('#burger');
+    var menu   = $('#navLinks');
     var current = null;
-
-    function movePill(a) {
-      if (!pill || !a || window.innerWidth <= 900) { if (pill) pill.classList.remove('is-on'); return; }
-      pill.style.width = a.offsetWidth + 'px';
-      pill.style.transform = 'translate(' + a.offsetLeft + 'px, -50%)';
-      pill.classList.add('is-on');
-    }
 
     function setActive(id) {
       if (id === current) return;
       current = id;
-      var hit = null;
       links.forEach(function (a) {
-        var on = a.getAttribute('href') === '#' + id;
-        a.classList.toggle('is-active', on);
-        if (on) hit = a;
+        a.classList.toggle('is-active', a.getAttribute('href') === '#' + id);
       });
-      movePill(hit);
     }
 
     var sections = $$('main section[id]');
@@ -121,11 +108,6 @@
       }, { threshold: [0, .05, .15, .3, .5, .75, 1], rootMargin: '-18% 0px -50% 0px' });
       sections.forEach(function (s) { io.observe(s); });
     }
-
-    window.addEventListener('resize', function () {
-      var a = $('#navLinks > a.is-active');
-      if (a) movePill(a);
-    });
 
     if (burger && menu) {
       burger.addEventListener('click', function () {
@@ -145,25 +127,22 @@
       });
     }
 
-    /* scroll-driven: nav background, progress bar, timeline rail */
     var progress = $('#progressBar');
-    var rail     = $('#railFill');
-    var tl       = $('.tl');
-    var ticking  = false;
+    var rail = $('#railFill');
+    var tl = $('.tl');
+    var ticking = false;
 
     function onScroll() {
       var y = window.scrollY || window.pageYOffset;
-      if (bar) bar.classList.toggle('is-stuck', y > 12);
+      if (bar) bar.classList.toggle('is-stuck', y > 10);
 
       if (progress) {
         var h = document.documentElement.scrollHeight - window.innerHeight;
         progress.style.width = (h > 0 ? clamp(y / h, 0, 1) * 100 : 0) + '%';
       }
-
       if (rail && tl) {
         var r = tl.getBoundingClientRect();
-        var p = clamp((window.innerHeight * 0.62 - r.top) / r.height, 0, 1);
-        rail.style.height = (p * 100) + '%';
+        rail.style.height = (clamp((window.innerHeight * 0.6 - r.top) / r.height, 0, 1) * 100) + '%';
       }
       ticking = false;
     }
@@ -175,242 +154,40 @@
     onScroll();
   })();
 
-  /* ────────────────  5. Pointer: spotlight, magnets, tilt  ─────────── */
-  (function pointer() {
-    if (reduced.matches || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    document.body.classList.add('has-pointer');
-
-    var spot = $('.spotlight');
-    var sx = window.innerWidth / 2, sy = window.innerHeight * 0.4;
-    var tx = sx, ty = sy;
-
-    window.addEventListener('pointermove', function (e) {
-      tx = e.clientX; ty = e.clientY;
-    }, { passive: true });
-
-    (function loop() {
-      sx += (tx - sx) * 0.08;
-      sy += (ty - sy) * 0.08;
-      if (spot) {
-        spot.style.setProperty('--mx', sx + 'px');
-        spot.style.setProperty('--my', sy + 'px');
-      }
-      requestAnimationFrame(loop);
-    })();
-
-    /* magnetic buttons */
-    $$('.magnet').forEach(function (el) {
-      var raf = null, cx = 0, cy = 0, gx = 0, gy = 0;
-      function tick() {
-        cx += (gx - cx) * 0.18;
-        cy += (gy - cy) * 0.18;
-        el.style.transform = 'translate(' + cx.toFixed(2) + 'px,' + cy.toFixed(2) + 'px)';
-        if (Math.abs(gx - cx) > 0.1 || Math.abs(gy - cy) > 0.1) { raf = requestAnimationFrame(tick); }
-        else { raf = null; el.style.transform = gx || gy ? el.style.transform : ''; }
-      }
-      el.addEventListener('pointermove', function (e) {
-        var r = el.getBoundingClientRect();
-        gx = (e.clientX - (r.left + r.width / 2)) * 0.28;
-        gy = (e.clientY - (r.top + r.height / 2)) * 0.34;
-        if (!raf) raf = requestAnimationFrame(tick);
-      });
-      el.addEventListener('pointerleave', function () {
-        gx = 0; gy = 0;
-        if (!raf) raf = requestAnimationFrame(tick);
-      });
-    });
-
-    /* card glow follow + subtle tilt */
-    $$('.card.tilt').forEach(function (el) {
-      var glow = el.querySelector('.card__glow');
-      el.addEventListener('pointermove', function (e) {
-        var r = el.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width;
-        var py = (e.clientY - r.top) / r.height;
-        if (glow) {
-          glow.style.setProperty('--cx', (px * 100) + '%');
-          glow.style.setProperty('--cy', (py * 100) + '%');
-        }
-        el.style.transform =
-          'perspective(900px) rotateX(' + ((0.5 - py) * 4).toFixed(2) + 'deg) ' +
-          'rotateY(' + ((px - 0.5) * 5).toFixed(2) + 'deg) translateY(-4px)';
-      });
-      el.addEventListener('pointerleave', function () { el.style.transform = ''; });
-    });
-  })();
-
-  /* ─────────────────────  6. Hero identity network  ───────────────── */
-  (function network() {
-    var cv = $('#netCanvas');
-    if (!cv || !cv.getContext) return;
-    var ctx = cv.getContext('2d');
-    var W = 0, H = 0, dpr = 1;
-    var nodes = [];
-    var mouse = { x: -9999, y: -9999 };
-    var running = true;
-    var col = { line: 'rgba(255,255,255,.1)', a: '#8B6CFF', b: '#2FE0C4' };
-
-    function readTheme() {
-      var cs = getComputedStyle(document.documentElement);
-      col.a = (cs.getPropertyValue('--violet') || '#8B6CFF').trim();
-      col.b = (cs.getPropertyValue('--teal') || '#2FE0C4').trim();
-      col.dark = document.documentElement.getAttribute('data-theme') !== 'light';
-    }
-
-    function build() {
-      var r = cv.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = r.width; H = r.height;
-      cv.width  = Math.round(W * dpr);
-      cv.height = Math.round(H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      var density = Math.round(clamp((W * H) / 21000, 26, 88));
-      nodes = [];
-      for (var i = 0; i < density; i++) {
-        var hub = i % 9 === 0;
-        nodes.push({
-          x: Math.random() * W,
-          y: Math.random() * H,
-          vx: (Math.random() - 0.5) * 0.19,
-          vy: (Math.random() - 0.5) * 0.19,
-          r: hub ? 2.6 + Math.random() * 1.4 : 1 + Math.random() * 1.1,
-          hub: hub,
-          ph: Math.random() * Math.PI * 2
-        });
-      }
-    }
-
-    function draw(t) {
-      ctx.clearRect(0, 0, W, H);
-      var link = W < 620 ? 108 : 142;
-      var i, j, a, b, d, dx, dy;
-
-      for (i = 0; i < nodes.length; i++) {
-        a = nodes[i];
-        a.x += a.vx; a.y += a.vy;
-        if (a.x < -20) a.x = W + 20; if (a.x > W + 20) a.x = -20;
-        if (a.y < -20) a.y = H + 20; if (a.y > H + 20) a.y = -20;
-
-        dx = a.x - mouse.x; dy = a.y - mouse.y;
-        d = Math.sqrt(dx * dx + dy * dy);
-        if (d < 130 && d > 0.01) {
-          a.x += (dx / d) * (130 - d) * 0.012;
-          a.y += (dy / d) * (130 - d) * 0.012;
-        }
-      }
-
-      ctx.lineWidth = 0.7;
-      for (i = 0; i < nodes.length; i++) {
-        a = nodes[i];
-        for (j = i + 1; j < nodes.length; j++) {
-          b = nodes[j];
-          dx = a.x - b.x; dy = a.y - b.y;
-          d = dx * dx + dy * dy;
-          if (d > link * link) continue;
-          d = Math.sqrt(d);
-          var alpha = (1 - d / link) * (col.dark ? 0.3 : 0.24);
-          ctx.strokeStyle = hexA(d < link * 0.5 ? col.b : col.a, alpha);
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-          ctx.stroke();
-        }
-      }
-
-      for (i = 0; i < nodes.length; i++) {
-        a = nodes[i];
-        var pulse = a.hub ? 1 + Math.sin(t / 900 + a.ph) * 0.28 : 1;
-        ctx.fillStyle = hexA(a.hub ? col.b : col.a, a.hub ? 0.85 : 0.5);
-        ctx.beginPath();
-        ctx.arc(a.x, a.y, a.r * pulse, 0, Math.PI * 2);
-        ctx.fill();
-        if (a.hub) {
-          ctx.strokeStyle = hexA(col.b, 0.22);
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.arc(a.x, a.y, a.r * pulse * 3.2, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.lineWidth = 0.7;
-        }
-      }
-    }
-
-    function hexA(hex, a) {
-      hex = String(hex).trim();
-      if (hex.charAt(0) !== '#') return hex;
-      if (hex.length === 4) hex = '#' + hex[1] + hex[1] + hex[2] + hex[2] + hex[3] + hex[3];
-      var n = parseInt(hex.slice(1), 16);
-      return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a.toFixed(3) + ')';
-    }
-
-    function loop(t) {
-      if (running) draw(t);
-      requestAnimationFrame(loop);
-    }
-
-    readTheme(); build();
-    window.addEventListener('rc:theme', readTheme);
-    window.addEventListener('resize', build);
-    window.addEventListener('pointermove', function (e) {
-      var r = cv.getBoundingClientRect();
-      mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
-    }, { passive: true });
-    window.addEventListener('pointerleave', function () { mouse.x = mouse.y = -9999; });
-
-    if (reduced.matches) { draw(0); return; }
-
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (e) { running = e[0].isIntersecting; }, { threshold: 0 })
-        .observe(cv);
-    }
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) running = false;
-      else running = true;
-    });
-    requestAnimationFrame(loop);
-  })();
-
-  /* ────────────────────  7. Lifecycle walkthrough  ────────────────── */
+  /* ─────────────────  5. Lifecycle: static per stage  ─────────────── */
   (function lifecycle() {
     var stage = $('#lcStage');
     var svg   = $('#lcWires');
     if (!stage || !svg) return;
 
     var tabs   = $$('.lc__tab');
-    var pill   = $('#lcPill');
     var panels = $$('.lc__panel');
-    var play   = $('#lcPlay');
-    var playTx = $('#lcPlayTxt');
+    var keyEl  = $('#lcKey');
 
-    var PIPS = { ad: 4, entra: 4, sap: 3, apps: 5 };
+    var PIPS  = { ad: 4, entra: 4, sap: 3, apps: 5 };
     var EDGES = [
-      { from: 'hr',  to: 'iga',   key: 'in'  },
-      { from: 'iga', to: 'pam',   key: 'pam' },
-      { from: 'iga', to: 'ad',    key: 'ad'  },
-      { from: 'iga', to: 'entra', key: 'entra' },
-      { from: 'iga', to: 'sap',   key: 'sap' },
-      { from: 'iga', to: 'apps',  key: 'apps' }
+      { from: 'hr',  to: 'iga'   },
+      { from: 'iga', to: 'pam'   },
+      { from: 'iga', to: 'ad'    },
+      { from: 'iga', to: 'entra' },
+      { from: 'iga', to: 'sap'   },
+      { from: 'iga', to: 'apps'  }
     ];
 
     var STAGES = {
-      joiner:  { tone: '--grant',  pip: 'on-grant',  dir: 1,  nodeCls: 'is-grant',  source: 'hr' },
-      mover:   { tone: '--change', pip: 'on-change', dir: 1,  nodeCls: 'is-change', source: 'hr' },
-      leaver:  { tone: '--revoke', pip: 'on-revoke', dir: 1,  nodeCls: 'is-revoke', source: 'hr' },
-      certify: { tone: '--violet', pip: 'on-review', dir: -1, nodeCls: 'is-review', source: null }
+      joiner:  { tone: '--grant',  cls: 'is-grant',  source: 'hr',
+                 key: [['on-grant', 'access granted']] },
+      mover:   { tone: '--change', cls: 'is-change', source: 'hr',
+                 key: [['on-change', 'recalculated'], ['on-revoke', 'removed']] },
+      leaver:  { tone: '--revoke', cls: 'is-revoke', source: 'hr',
+                 key: [['on-revoke', 'deprovisioned']] },
+      certify: { tone: '--accent', cls: 'is-review', source: null,
+                 key: [['on-review', 'under review'], ['on-revoke', 'revoked']] }
     };
 
-    var wires = [];          // { base, live, path, len, key }
-    var packets = [];
+    var wires = [];
     var stageKey = 'joiner';
-    var autoplay = !reduced.matches;
-    var lastEmit = 0;
-    var emitIdx  = 0;
-    var pipIdx   = {};
-    var visible  = true;
-    var cycleAt  = 0;
-    var ORDER = ['joiner', 'mover', 'leaver', 'certify'];
 
-    /* build pips */
     Object.keys(PIPS).forEach(function (k) {
       var host = stage.querySelector('[data-pips="' + k + '"]');
       if (!host) return;
@@ -419,50 +196,38 @@
     });
 
     function nodeEl(k) { return stage.querySelector('[data-node="' + k + '"]'); }
-
-    function centerOf(el) {
-      var r = el.getBoundingClientRect();
-      var s = stage.getBoundingClientRect();
-      return { x: r.left - s.left + r.width / 2, y: r.top - s.top + r.height / 2 };
-    }
-    function anchor(el, side) {
-      var r = el.getBoundingClientRect();
-      var s = stage.getBoundingClientRect();
-      var y = r.top - s.top + r.height / 2;
-      return side === 'right'
-        ? { x: r.right - s.left, y: y }
-        : { x: r.left  - s.left, y: y };
-    }
-
     function ns(tag) { return document.createElementNS('http://www.w3.org/2000/svg', tag); }
 
-    function drawWires() {
-      // clear everything except <defs>
-      $$('path, circle', svg).forEach(function (n) { n.remove(); });
-      wires = []; packets = [];
+    function anchor(el, side) {
+      var r = el.getBoundingClientRect(), s = stage.getBoundingClientRect();
+      var y = r.top - s.top + r.height / 2;
+      return side === 'right' ? { x: r.right - s.left, y: y } : { x: r.left - s.left, y: y };
+    }
 
+    function drawWires() {
+      $$('path', svg).forEach(function (n) { n.remove(); });
+      wires = [];
       var vertical = window.innerWidth <= 620;
+      var sr = stage.getBoundingClientRect();
 
       EDGES.forEach(function (e) {
         var a = nodeEl(e.from), b = nodeEl(e.to);
         if (!a || !b) return;
+        var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+        var d, p1, p2;
 
-        var p1, p2, d;
         if (vertical) {
-          var ca = centerOf(a), cb = centerOf(b);
-          var ra = a.getBoundingClientRect(), sr = stage.getBoundingClientRect();
-          p1 = { x: ca.x, y: ra.bottom - sr.top };
-          p2 = { x: cb.x, y: b.getBoundingClientRect().top - sr.top };
-          if (p2.y < p1.y) return;                        // skip wires that would run backwards
-          var midY = (p1.y + p2.y) / 2;
-          d = 'M' + p1.x + ',' + p1.y + ' C' + p1.x + ',' + midY + ' ' + p2.x + ',' + midY + ' ' + p2.x + ',' + p2.y;
+          p1 = { x: ra.left - sr.left + ra.width / 2, y: ra.bottom - sr.top };
+          p2 = { x: rb.left - sr.left + rb.width / 2, y: rb.top - sr.top };
+          if (p2.y < p1.y) return;
+          var mid = (p1.y + p2.y) / 2;
+          d = 'M' + p1.x + ',' + p1.y + ' C' + p1.x + ',' + mid + ' ' + p2.x + ',' + mid + ' ' + p2.x + ',' + p2.y;
         } else {
           p1 = anchor(a, 'right');
           p2 = anchor(b, 'left');
-          if (p2.x <= p1.x + 4) {                          // stacked in the same column
-            var c1 = centerOf(a), c2 = centerOf(b);
-            p1 = { x: c1.x, y: a.getBoundingClientRect().bottom - stage.getBoundingClientRect().top };
-            p2 = { x: c2.x, y: b.getBoundingClientRect().top - stage.getBoundingClientRect().top };
+          if (p2.x <= p1.x + 4) {
+            p1 = { x: ra.left - sr.left + ra.width / 2, y: ra.bottom - sr.top };
+            p2 = { x: rb.left - sr.left + rb.width / 2, y: rb.top - sr.top };
             d = 'M' + p1.x + ',' + p1.y + ' L' + p2.x + ',' + p2.y;
           } else {
             var dx = (p2.x - p1.x) * 0.55;
@@ -479,152 +244,62 @@
         var live = ns('path');
         live.setAttribute('d', d);
         live.setAttribute('class', 'wire-live');
-        live.style.opacity = '0';
         svg.appendChild(live);
 
-        wires.push({ base: base, live: live, len: base.getTotalLength(), key: e.key, to: e.to });
+        wires.push({ live: live, to: e.to });
       });
-
-      applyTone();
-    }
-
-    function toneColor() {
-      var cs = getComputedStyle(document.documentElement);
-      return (cs.getPropertyValue(STAGES[stageKey].tone) || '#2FE0C4').trim();
-    }
-
-    function applyTone() {
-      var c = toneColor();
-      wires.forEach(function (w) { w.live.style.stroke = c; });
-    }
-
-    function resetVisual() {
-      $$('.node', stage).forEach(function (n) {
-        n.classList.remove('is-hot', 'is-grant', 'is-change', 'is-revoke', 'is-review');
-      });
-      $$('.pips i', stage).forEach(function (p) {
-        p.className = '';
-      });
-      pipIdx = {};
-      Object.keys(PIPS).forEach(function (k) { pipIdx[k] = 0; });
-      wires.forEach(function (w) { w.live.style.opacity = '0'; });
-      packets.forEach(function (p) { if (p.el) p.el.remove(); });
-      packets = [];
-      emitIdx = 0;
-
-      var cfg = STAGES[stageKey];
-      if (cfg.source) { var s = nodeEl(cfg.source); if (s) s.classList.add('is-hot'); }
-      var iga = nodeEl('iga'); if (iga) iga.classList.add('is-hot');
-      applyTone();
-
-      if (reduced.matches) {
-        wires.forEach(function (w) { w.live.style.opacity = '.9'; });
-        $$('.node--target', stage).forEach(function (n) { n.classList.add(cfg.nodeCls); });
-        Object.keys(PIPS).forEach(function (k) {
-          var host = stage.querySelector('[data-pips="' + k + '"]');
-          if (!host) return;
-          for (var i = 0; i < host.children.length; i++) host.children[i].className = pipClassFor(i);
-        });
-      }
-    }
-
-    function emit() {
-      if (!wires.length) return;
-      var w = wires[emitIdx % wires.length];
-      emitIdx++;
-
-      var c = ns('circle');
-      c.setAttribute('r', '3.2');
-      c.setAttribute('class', 'packet');
-      c.setAttribute('fill', toneColor());
-      c.style.color = toneColor();
-      svg.appendChild(c);
-
-      w.live.style.opacity = '.9';
-      packets.push({ el: c, wire: w, t: 0, speed: 0.85 + Math.random() * 0.35 });
+      paint();
     }
 
     function pipClassFor(i) {
-      var cfg = STAGES[stageKey];
       if (stageKey === 'mover')   return (i % 3 === 2) ? 'on-revoke' : 'on-change';
       if (stageKey === 'certify') return (i % 4 === 3) ? 'on-revoke' : 'on-review';
-      return cfg.pip;
+      if (stageKey === 'leaver')  return 'on-revoke';
+      return 'on-grant';
     }
 
-    function arrive(w) {
+    /* Paint the finished state of the selected stage. Nothing animates
+       on a loop; the diagram simply shows what that stage leaves behind. */
+    function paint() {
       var cfg = STAGES[stageKey];
-      var el = nodeEl(w.to);
-      if (el) {
-        el.classList.add(cfg.nodeCls);
-        setTimeout(function () { el.classList.remove(cfg.nodeCls); }, 1400);
-      }
-      if (PIPS[w.to] != null) {
-        var host = stage.querySelector('[data-pips="' + w.to + '"]');
+      var tone = (getComputedStyle(document.documentElement).getPropertyValue(cfg.tone) || '').trim();
+
+      $$('.node', stage).forEach(function (n) {
+        n.classList.remove('is-hot', 'is-grant', 'is-change', 'is-revoke', 'is-review');
+      });
+      if (cfg.source) { var s = nodeEl(cfg.source); if (s) s.classList.add('is-hot'); }
+      var iga = nodeEl('iga'); if (iga) iga.classList.add('is-hot');
+      $$('.node--target', stage).forEach(function (n) { n.classList.add(cfg.cls); });
+
+      wires.forEach(function (w) { w.live.style.stroke = tone; });
+
+      Object.keys(PIPS).forEach(function (k) {
+        var host = stage.querySelector('[data-pips="' + k + '"]');
         if (!host) return;
-        var pips = host.children;
-        var i = pipIdx[w.to] % pips.length;
-        pipIdx[w.to]++;
+        for (var i = 0; i < host.children.length; i++) host.children[i].className = pipClassFor(i);
+      });
 
-        pips[i].className = pipClassFor(i);
+      if (keyEl) {
+        keyEl.innerHTML = cfg.key.map(function (pair) {
+          return '<i class="' + pair[0] + '"></i>' + pair[1];
+        }).join('<span class="sep" aria-hidden="true"></span>');
       }
     }
 
-    var last = 0;
-    function frame(now) {
-      var dt = Math.min(now - last, 60); last = now;
-
-      if (visible && !reduced.matches) {
-        if (now - lastEmit > 520) { lastEmit = now; emit(); }
-
-        for (var i = packets.length - 1; i >= 0; i--) {
-          var p = packets[i];
-          p.t += (dt / 1000) * (215 * p.speed) / Math.max(p.wire.len, 40);
-          if (p.t >= 1) {
-            arrive(p.wire);
-            p.el.remove();
-            packets.splice(i, 1);
-            continue;
-          }
-          var dir = STAGES[stageKey].dir;
-          var at = dir > 0 ? p.t : 1 - p.t;
-          var pt = p.wire.base.getPointAtLength(at * p.wire.len);
-          p.el.setAttribute('cx', pt.x);
-          p.el.setAttribute('cy', pt.y);
-          p.el.setAttribute('opacity', String(Math.sin(p.t * Math.PI) * 0.6 + 0.4));
-        }
-
-        if (autoplay && now - cycleAt > 8200) {
-          cycleAt = now;
-          var next = ORDER[(ORDER.indexOf(stageKey) + 1) % ORDER.length];
-          select(next, false);
-        }
-      }
-      requestAnimationFrame(frame);
-    }
-
-    function movePill(btn) {
-      if (!pill || window.innerWidth <= 620) return;
-      pill.style.width = btn.offsetWidth + 'px';
-      pill.style.transform = 'translateX(' + btn.offsetLeft + 'px)';
-      pill.classList.add('is-on');
-    }
-
-    function select(key, userDriven) {
+    function select(key) {
       stageKey = key;
       tabs.forEach(function (t) {
         var on = t.dataset.stage === key;
         t.classList.toggle('is-active', on);
         t.setAttribute('aria-selected', String(on));
         t.tabIndex = on ? 0 : -1;
-        if (on) movePill(t);
       });
       panels.forEach(function (p) { p.hidden = p.dataset.stage !== key; });
-      resetVisual();
-      if (userDriven) cycleAt = performance.now();
+      paint();
     }
 
     tabs.forEach(function (t) {
-      t.addEventListener('click', function () { select(t.dataset.stage, true); });
+      t.addEventListener('click', function () { select(t.dataset.stage); });
       t.addEventListener('keydown', function (e) {
         var i = tabs.indexOf(t), n = null;
         if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
@@ -632,72 +307,23 @@
         else if (e.key === 'Home') n = tabs[0];
         else if (e.key === 'End') n = tabs[tabs.length - 1];
         if (!n) return;
-        e.preventDefault(); n.focus(); select(n.dataset.stage, true);
+        e.preventDefault(); n.focus(); select(n.dataset.stage);
       });
     });
-
-    if (play) {
-      play.addEventListener('click', function () {
-        autoplay = !autoplay;
-        play.setAttribute('aria-pressed', String(autoplay));
-        if (playTx) playTx.textContent = autoplay ? 'Pause walkthrough' : 'Resume walkthrough';
-        cycleAt = performance.now();
-      });
-      if (reduced.matches) {
-        autoplay = false;
-        play.setAttribute('aria-pressed', 'false');
-        if (playTx) playTx.textContent = 'Resume walkthrough';
-      }
-    }
 
     var rt;
     window.addEventListener('resize', function () {
       clearTimeout(rt);
-      rt = setTimeout(function () { drawWires(); resetVisual(); }, 180);
+      rt = setTimeout(drawWires, 160);
     });
-    window.addEventListener('rc:theme', function () { applyTone(); });
-
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }, { threshold: 0.12 })
-        .observe(stage);
-    }
-
-    // Fonts can shift node geometry; redraw once they settle.
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () { drawWires(); resetVisual(); });
-    }
+    window.addEventListener('rc:theme', paint);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawWires);
 
     drawWires();
-    select('joiner', false);
-    requestAnimationFrame(frame);
+    select('joiner');
   })();
 
-  /* ─────────────────────  8. Governance panel  ────────────────────── */
-  (function governance() {
-    /* meters */
-    var meters = $$('.meter');
-    if (meters.length) {
-      var fill = function (m) {
-        var to = parseFloat(m.dataset.to) || 0;
-        var bar = m.querySelector('.meter__fill');
-        var ghost = m.querySelector('.meter__ghost');
-        if (bar) bar.style.width = to + '%';
-        if (ghost) ghost.style.left = to + '%';
-      };
-      if ('IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) {
-            if (!e.isIntersecting) return;
-            fill(e.target); io.unobserve(e.target);
-          });
-        }, { threshold: 0.4 });
-        meters.forEach(function (m) { io.observe(m); });
-      } else { meters.forEach(fill); }
-    }
-
-  })();
-
-  /* ─────────────────────  9. Experience accordion  ────────────────── */
+  /* ─────────────────────  6. Experience accordion  ────────────────── */
   (function experience() {
     var jobs = $$('.job');
     if (!jobs.length) return;
@@ -713,9 +339,7 @@
       if (!open) body.setAttribute('inert', '');
 
       head.addEventListener('click', function () {
-        var isOpen = job.classList.contains('is-open');
-
-        if (isOpen) {
+        if (job.classList.contains('is-open')) {
           body.style.height = body.scrollHeight + 'px';
           void body.offsetHeight;
           body.style.height = '0px';
@@ -742,23 +366,12 @@
     });
   })();
 
-  /* ─────────────────────  10. Stack explorer  ─────────────────────── */
+  /* ─────────────────────────  7. Skills  ──────────────────────────── */
   (function stack() {
     var chipHost = $('#stackChips');
     var detail   = $('#stackDetail');
     var filters  = $$('#stackFilters .filt');
     if (!chipHost || !detail) return;
-
-    /* Shown for skills the resume lists without tying to one engagement. */
-    var CTX = {
-      iga:  'Core identity governance ground, applied across the certification, lifecycle and role work in my roles below.',
-      pam:  'Part of the privileged access picture around the One Identity Safeguard deployment I run.',
-      dir:  'Directory and cloud identity groundwork underneath the platforms and connectors I maintain.',
-      int:  'Integration surface I work across when connecting enterprise applications to the governance platform.',
-      sec:  'Security and compliance ground I work within across SOX-regulated global enterprise environments.',
-      auto: 'Scripting and automation I use across platform operations, reporting and workflow build.',
-      sys:  'System administration underneath the identity platforms I operate.'
-    };
 
     var CAT = {
       iga:  'Identity governance',
@@ -770,11 +383,21 @@
       sys:  'System administration'
     };
 
+    /* Shown for skills the resume lists without tying to one engagement. */
+    var CTX = {
+      iga:  'Core identity governance ground, applied across the certification, lifecycle and role work in my roles above.',
+      pam:  'Part of the privileged access picture around the One Identity Safeguard deployment I run.',
+      dir:  'Directory and cloud identity groundwork underneath the platforms and connectors I maintain.',
+      int:  'Integration surface I work across when connecting enterprise applications to the governance platform.',
+      sec:  'Security and compliance ground I work within across SOX-regulated global enterprise environments.',
+      auto: 'Scripting and automation I use across platform operations, reporting and workflow build.',
+      sys:  'System administration underneath the identity platforms I operate.'
+    };
+
     var N = 'Nouryon', CA = 'Capgemini, Associate Consultant', CS = 'Capgemini, Senior Analyst';
     var YN = '2023 to present', YA = '2023', YS = '2021 to 2023';
 
     var SKILLS = [
-      /* ── Identity governance ── */
       { n: 'RSA Identity Governance & Lifecycle', c: 'iga', p: 1,
         d: 'The IGA platform at the center of nearly everything I have built. Workflow design, connector configuration, post-deployment customization, and the lifecycle of the platform itself.',
         w: [
@@ -790,17 +413,17 @@
         ] },
       { n: 'Joiner-Mover-Leaver lifecycle', c: 'iga', p: 1,
         d: 'Lifecycle workflows that provision on hire, recalculate on transfer and deprovision on exit without a person in the loop.',
-        w: [[N, YN, 'Designed and deployed end to end, automating provisioning and deprovisioning and eliminating standing access for terminated users.']] },
+        w: [[N, YN, 'Designed and deployed end to end, eliminating standing access for terminated users across 10+ business units.']] },
       { n: 'Role-based access control (RBAC)', c: 'iga',
         d: 'Access models built around roles rather than individual grants, so every entitlement is justified by the job rather than by history.',
-        w: [[N, YN, 'Aligned access models with RBAC and least-privilege principles when onboarding new applications to the platform.']] },
+        w: [[N, YN, 'Aligned access models with RBAC and least-privilege principles when onboarding new applications.']] },
       { n: 'Segregation of duties (SoD)', c: 'iga',
         d: 'Finding entitlement combinations that let one person complete a sensitive process end to end, then getting them remediated.',
         w: [[CS, YS, 'Identified SoD violations during IAM security risk assessments and drove remediation through governance workflows.']] },
       { n: 'Entitlement management', c: 'iga',
         d: 'Collecting, modeling and maintaining what each application actually grants. Everything else in governance depends on getting this right.',
         w: [
-          [CA, YA, 'Engineered entitlement collection and provisioning optimizations across hybrid environments, cutting certification cycle time.'],
+          [CA, YA, 'Engineered entitlement collection and provisioning optimizations, cutting certification cycle time.'],
           [CS, YS, 'Identified entitlement risks during IAM security risk assessments.']
         ] },
       { n: 'Access reviews', c: 'iga',
@@ -808,7 +431,6 @@
       { n: 'Role mining', c: 'iga',
         d: 'Deriving candidate roles from the entitlement data that already exists, instead of designing a role model from scratch.', w: [] },
 
-      /* ── Privileged access ── */
       { n: 'One Identity Safeguard', c: 'pam', p: 1,
         d: 'Privileged account management: credentials live in the vault, sessions are brokered, and standing privileged access stops being a thing.',
         w: [[N, YN, 'Configured and manage it for privileged account management, credential vaulting and least-privilege enforcement across critical infrastructure.']] },
@@ -821,7 +443,6 @@
         d: 'Granting the minimum the job requires, and making every exception visible rather than permanent.',
         w: [[N, YN, 'Enforced through Safeguard and applied when aligning access models for newly onboarded applications.']] },
 
-      /* ── Cloud & directory ── */
       { n: 'Microsoft Entra ID (Azure AD)', c: 'dir', p: 1,
         d: 'Cloud identity, and the directory most modern access decisions now route through.',
         w: [[N, YN, 'Integrated into the IGA platform and governed as part of the managed estate of 30+ applications.']] },
@@ -841,7 +462,6 @@
       { n: 'Multi-factor authentication', c: 'dir',
         d: 'A second factor on the authentication path, and the policy that decides when to demand it.', w: [] },
 
-      /* ── Integrations ── */
       { n: 'SAP', c: 'int', p: 1,
         d: 'Enterprise application with an access model all of its own, governed through the IGA platform rather than beside it.',
         w: [[N, YN, 'Among the 30+ integrated applications under governance, connected through the platform.']] },
@@ -859,7 +479,6 @@
       { n: 'HRIS integration', c: 'int',
         d: 'The feed from the HR system that makes joiner, mover and leaver events real rather than theoretical.', w: [] },
 
-      /* ── Security & compliance ── */
       { n: 'SOX compliance', c: 'sec', p: 1,
         d: 'Turning control requirements into things the platform does by itself, with the evidence captured as it happens.',
         w: [[N, YN, 'Partnered with internal audit and external SOX teams; automated 5+ previously manual recertification controls.']] },
@@ -887,7 +506,6 @@
       { n: 'ITIL v4', c: 'sec',
         d: 'Service management practice for how change, incident and problem work actually run day to day.', w: [] },
 
-      /* ── Automation ── */
       { n: 'Workflow automation', c: 'auto', p: 1,
         d: 'Replacing a manual process with something the platform runs on its own, reliably enough that it counts as a control.',
         w: [
@@ -909,7 +527,6 @@
       { n: 'SQL', c: 'auto',
         d: 'Querying identity and entitlement data directly, which is where most useful reporting starts.', w: [] },
 
-      /* ── Systems ── */
       { n: 'Windows Server', c: 'sys',
         d: 'The platform a large part of the identity estate actually runs on.',
         w: [[CS, YS, "Covered in Capgemini's selective Cybersecurity Premier Talent program alongside Linux administration."]] },
@@ -922,7 +539,6 @@
       return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     };
 
-    /* render chips */
     SKILLS.forEach(function (s, i) {
       var b = document.createElement('button');
       b.type = 'button';
@@ -936,8 +552,8 @@
 
     var chips = $$('.sk', chipHost);
 
-    /* The full cloud is 40+ chips, which is a long scroll on a phone.
-       Clamp it whenever it overflows and offer a toggle. */
+    /* The full list is 40+ chips, a long scroll on a phone. Clamp when it
+       overflows on a small screen; desktop has room for all of them. */
     var col = document.createElement('div');
     col.className = 'stack__col';
     chipHost.parentNode.insertBefore(col, chipHost);
@@ -945,7 +561,7 @@
 
     var more = document.createElement('button');
     more.type = 'button';
-    more.className = 'chip-btn stack__more';
+    more.className = 'btn btn--sm stack__more';
     more.hidden = true;
     col.appendChild(more);
 
@@ -953,17 +569,12 @@
     function syncClamp() {
       chipHost.classList.remove('is-clamped');
       if (window.innerWidth > 900) { more.hidden = true; return; }
-      if (expanded) {
-        more.hidden = false;
-        more.innerHTML = '<span class="chip-btn__i" aria-hidden="true"></span>Show fewer';
-        return;
-      }
-      var overflows = chipHost.scrollHeight > 21 * 16 + 40;
-      if (!overflows) { more.hidden = true; return; }
+      if (expanded) { more.hidden = false; more.textContent = 'Show fewer'; return; }
+      if (chipHost.scrollHeight <= 20 * 16 + 40) { more.hidden = true; return; }
       chipHost.classList.add('is-clamped');
       var n = chips.filter(function (c) { return !c.classList.contains('is-dim'); }).length;
       more.hidden = false;
-      more.innerHTML = '<span class="chip-btn__i" aria-hidden="true"></span>Show all ' + n + ' skills';
+      more.textContent = 'Show all ' + n + ' skills';
     }
     more.addEventListener('click', function () { expanded = !expanded; syncClamp(); });
     window.addEventListener('resize', syncClamp);
@@ -975,8 +586,8 @@
       var where = s.w && s.w.length
         ? '<div class="det__where"><span class="det__k">Where I used it</span><div class="det__roles">' +
             s.w.map(function (r) {
-              return '<div class="det__role"><div><b>' + esc(r[0]) + '</b> <em>' + esc(r[1]) +
-                     '</em><br>' + esc(r[2]) + '</div></div>';
+              return '<div class="det__role"><b>' + esc(r[0]) + '</b> <em>' + esc(r[1]) +
+                     '</em><br>' + esc(r[2]) + '</div>';
             }).join('') +
           '</div></div>'
         : '<div class="det__where"><span class="det__k">In practice</span>' +
@@ -993,8 +604,7 @@
 
     chipHost.addEventListener('click', function (e) {
       var b = e.target.closest('.sk');
-      if (!b) return;
-      show(+b.dataset.i);
+      if (b) show(+b.dataset.i);
     });
 
     filters.forEach(function (f) {
@@ -1021,7 +631,7 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncClamp);
   })();
 
-  /* ─────────────────────  11. Contact & footer  ───────────────────── */
+  /* ─────────────────────  8. Contact and footer  ──────────────────── */
   (function contact() {
     var link = $('#mailLink');
     var txt  = $('#mailText');
@@ -1029,6 +639,8 @@
       var addr = link.dataset.u + '@' + link.dataset.d;
       link.href = 'mailto:' + addr;
       if (txt) txt.textContent = addr;
+      var hero = $('#heroMail');
+      if (hero) hero.href = 'mailto:' + addr;
     }
     var yr = $('#yr');
     if (yr) yr.textContent = String(new Date().getFullYear());
