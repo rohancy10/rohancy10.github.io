@@ -9,7 +9,7 @@
 @font-face{font-family:Inter;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Inter;src:url(../fonts/inter-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Inter;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170c1b);--ink:light-dark(#241326,#f3e9f3);--soft:light-dark(#66506a,#c4aec6);--rule:light-dark(#eadce8,#3a2640);--zone:light-dark(#f7f1f6,#24132a);--green:#3a1d3f;--green2:light-dark(#6b2f73,#e3a9e9);--lime:#ffd9c2;--coral:#ff7a59;--onsoft:#e2cbe3;--loop:#d79bdc;--coralink:light-dark(#b8432a,#ff9a80)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1520);--ink:light-dark(#16202e,#e6ebf2);--soft:light-dark(#56606e,#a9b4c3);--rule:light-dark(#e3e7ec,#253247);--zone:light-dark(#f4f6f9,#131d2b);--green:#14243b;--green2:light-dark(#24508a,#8fb4e6);--lime:#c9d8ec;--coral:#4f8fd6;--onsoft:#b7c3d3;--loop:#7ea6d8;--coralink:light-dark(#24508a,#8fb4e6)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
