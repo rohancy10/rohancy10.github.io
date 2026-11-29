@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="13" fill="#0C6151"/>
-  <text x="32" y="44.5" text-anchor="middle"
-        font-family="'Source Serif 4', 'Iowan Old Style', Georgia, serif"
-        font-size="34" font-weight="600" fill="#F7F6F2" letter-spacing="-1.2">RC</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="13" fill="#3a1d3f"/><text x="32" y="43" text-anchor="middle" font-family="'Inter Tight',Inter,system-ui,sans-serif" font-size="30" font-weight="700" fill="#ffd9c2" letter-spacing="-1">RC</text></svg>

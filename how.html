@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I work, Rohan Choudhury</title>
+<meta name="description" content="How Rohan Choudhury runs the identity lifecycle stage by stage, and how he uses and governs AI agents in IAM work.">
+<meta name="theme-color" content="#3a1d3f">
+<meta property="og:title" content="Rohan Choudhury, Identity & Access Management">
+<meta property="og:description" content="Identity governance and privileged access: development, integrations and operations. Ten case files from real work.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rohancy10.github.io/how.html">
+<meta property="og:image" content="https://rohancy10.github.io/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-tight-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#how">Skip to content</a>
+<header><nav aria-label="Main">
+<a class="me" href="index.html">Rohan Choudhury</a>
+<div class="links"><a href="index.html#experience">Experience</a><a href="index.html#skills">Skills</a><a href="how.html" aria-current="page">How I work</a><a href="work.html">Case files</a><a href="index.html#contact">Contact</a></div>
+<a class="btn solid" href="assets/Rohan_Choudhury_Resume.pdf">Résumé</a>
+</nav></header>
+
+<main id="top">
+<section class="band hero pagehead" aria-labelledby="ph">
+<div class="wrap">
+<p class="crumb"><a href="index.html">Profile</a> / How I work</p>
+<h1 id="ph">How I work</h1>
+<p class="lede">The six lifecycle stages I run on every estate, whichever platform runs them, and the decisions I make in each. Below them: how I use AI agents in that work, and how I govern them.</p>
+<div class="map" id="map" role="img" aria-label="Route map of the identity lifecycle: an identity starts at the HR source, gets roles and policy, passes approval, is provisioned to directories, ERP and SaaS applications, with a branch to the privileged access vault and a certification loop back to roles."><svg id="mapsvg"></svg></div>
+<p class="mapnote">The lifecycle I run, drawn as a route. Select a station to open that stage below, or <a href="#ai" style="color:var(--lime)">jump to AI agents</a>.</p>
+
+</div>
+</section>
+<section class="band zone" id="how" aria-labelledby="how-h">
+<div class="wrap">
+<h2 id="how-h" class="vh">Lifecycle stages</h2>
+<div class="stages"><div class="tabs" role="tablist" aria-label="Lifecycle stages" id="tabs"></div><div class="panel" role="tabpanel" id="panel" tabindex="0"></div></div>
+</div>
+</section>
+
+<section class="band" id="ai" aria-labelledby="ai-h">
+<div class="wrap">
+<div class="intro"><h2 id="ai-h">AI agents in my IAM work, governed like any identity</h2><p>I use AI coding agents every day in identity engineering. They get the same treatment as a service account: least privilege, a written policy and a human approval before anything changes.</p></div>
+<div class="ai">
+<div>
+<h3 style="margin-bottom:12px">What the agents do</h3>
+<ul>
+<li>Investigate stuck or failed provisioning requests end to end: platform database, ITSM records, directory and mail in one pass, returning a root cause with the hypotheses it ruled out.</li>
+<li>Sweep the provisioning queue and classify every pending request by cause: act now, needs a person, wait, cancel, investigate. The first manual sweep classified 62 requests; later runs handled 101, 99 and 66.</li>
+<li>Prepare monthly audit evidence against written rules, flagging anything they cannot prove.</li>
+<li>Run regression checks and capture evidence during patch testing, and probe SaaS APIs through guarded test harnesses.</li>
+<li>Generate design documents and decks from one source, so they are rebuilt rather than re-edited when facts change.</li>
+<li>Work from a curated knowledge base of 133 notes, packaged with setup scripts as a kit the IAM team can install.</li>
+</ul>
+</div>
+<div class="policy" aria-label="Agent access policy">
+<h3>Agent access policy I set</h3>
+<div><b>Read-only by default</b><span>SELECT-only queries through a restricted account. Changes go through the product UI or a change record, never the database.</span></div>
+<div><b>Least privilege</b><span>The agent rides my own single sign-on and entitlements, with a narrow tool allowlist. No admin rights, no database credential.</span></div>
+<div><b>Human approval</b><span>Nothing is posted to ITSM, sent or changed until I have read the exact text and said go.</span></div>
+<div><b>Environment check</b><span>No production query unasked. The target environment is stated, and the object must exist there.</span></div>
+<div><b>Safe testing</b><span>Destructive tests only on designated test identities, with name and id both matching, dry run by default.</span></div>
+<div><b>No secrets shared</b><span>Credentials sit in an encrypted per-user store outside shared folders. The team kit stores none.</span></div>
+<div><b>Evidence is never guessed</b><span>Anything unresolved is flagged for a person. One month's answer is not a standing rule.</span></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Rohan Choudhury, Mumbai</span><a href="#top" style="color:var(--onsoft)">Back to top</a></div></footer>
+
+<script src="assets/js/how.js"></script>
+</body>
+</html>
