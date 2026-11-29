@@ -159,3 +159,14 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;
 @media(max-width:900px){.herogrid,.intro,.ai,.edu,.phgrid,.contact .grid,.stages{grid-template-columns:minmax(0,1fr)}.tabs{flex-direction:row;flex-wrap:wrap}}
 @media(max-width:700px){nav .links{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav .links a{flex:none;padding:6px 0}.case summary{grid-template-columns:minmax(0,1fr) 32px;padding:18px}.case .hit{grid-column:1;grid-row:2}.file{grid-template-columns:minmax(0,1fr);padding:4px 18px 20px}.role{grid-template-columns:minmax(0,1fr);padding:20px}.skills,.edu{padding:22px 20px}.policy div{grid-template-columns:minmax(0,1fr);gap:2px}.map{height:520px}.mapcard{padding:14px}.figs div,.glance div{padding:16px 20px}.figs{grid-template-columns:1fr 1fr}.figs b{font-size:28px}.idcard text{font-size:17px}.idcard{padding:16px 14px 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+.mode{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:4px;background:transparent;color:var(--ink);cursor:pointer;padding:0}
+.mode:hover{background:var(--tint)}
+.mode svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mode .moon{fill:currentColor;stroke:none}
+.mode .sun{display:none}
+.mode[data-on=dark] .sun{display:block}
+.mode[data-on=dark] .moon{display:none}
+nav{gap:12px 24px}
+nav .links{margin-right:8px}
