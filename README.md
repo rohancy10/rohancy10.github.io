@@ -13,7 +13,7 @@ no external requests, no cookies or analytics.
 ## Files
 
 ```
-assets/css/site.css         theme (navy, light and dark), layout
+assets/css/site.css         blueprint theme (navy on a light grid, light and dark), layout
 assets/js/home.js           experience and skills content, contact link
 assets/js/how.js            stages, route map
 assets/js/work.js           case files, filters, deep links (#case-id)

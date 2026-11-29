@@ -51,16 +51,16 @@ path=`M${x},${main[0].y} V${pv.y} `+ends.map(e=>`M${x},${pv.y} C${x},${e.y} ${x}
 }
 const ap=main[3];
 const pamPath=vert?`M${ap.x},${ap.y} Q${ap.x+6},${pam.y} ${ap.x+40},${pam.y} H${pam.x}`:`M${ap.x},${ap.y} V${pam.y}`;
-const st=s=>`<g class="st" tabindex="0" role="button" data-st="${s.st}" aria-label="${esc(s.n)}: open stage"><circle cx="${s.x}" cy="${s.y}" r="9" fill="var(--green)" stroke="#fff" stroke-width="4"/></g>`;
+const st=s=>`<g class="st" tabindex="0" role="button" data-st="${s.st}" aria-label="${esc(s.n)}: open stage"><circle cx="${s.x}" cy="${s.y}" r="9" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/></g>`;
 const lab=(s,pos)=>{let tx=s.x,ty=s.y,a="middle";if(pos==="above")ty=s.y-22;else if(pos==="below")ty=s.y+32;else if(pos==="right"){tx=s.x+18;ty=s.y+5;a="start"}else if(pos==="left"){tx=s.x-18;ty=s.y+5;a="end"}if(!vert&&pos==="above"&&s===main[0]){a="start";tx=s.x-4}return `<text x="${tx}" y="${ty}" text-anchor="${a}">${esc(s.n)}</text>`};
-let o=`<path d="${path}" fill="none" stroke="var(--lime)" stroke-width="8" stroke-linecap="round"/>`;
-o+=`<path d="${pamPath}" fill="none" stroke="#ffffff" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"/>`;
-if(cert)o+=`<path d="${cert}" fill="none" stroke="var(--loop)" stroke-width="4" stroke-dasharray="10 8"/><text x="${main[2].x+56}" y="${H*0.7+22}" style="fill:var(--onsoft)">Certification loop</text>`;
+let o=`<path d="${path}" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>`;
+o+=`<path d="${pamPath}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>`;
+if(cert)o+=`<path d="${cert}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 6"/><text x="${main[2].x+56}" y="${H*0.7+22}" style="fill:var(--soft)">Certification loop</text>`;
 o+=[...main,...ends,pam].map(st).join("");
 const POS=["above","below","above","above","above"];o+=main.map((s,i)=>lab(s,vert?"right":POS[i])).join("");
 o+=ends.map(e=>lab(e,vert?"right":"right").replace(`x="${e.x+18}"`,`x="${e.x+16}"`)).join("");
 o+=lab(pam,"right");
-o+=`<circle id="tok" r="7" fill="var(--coral)" cx="${main[0].x}" cy="${main[0].y}"/>`;
+o+=`<circle id="tok" r="7" fill="var(--accent)" cx="${main[0].x}" cy="${main[0].y}"/>`;
 svg.innerHTML=o;
 const tok=svg.querySelector("#tok");
 if(!played&&!reduce){played=true;const pts=[...main.map(s=>[s.x,s.y]),[ends[0].x,ends[0].y]];let t0=null;const dur=3200;const stepf=ts=>{if(!t0)t0=ts;const p=Math.min(1,(ts-t0)/dur),f=p*(pts.length-1),i=Math.min(pts.length-2,Math.floor(f)),r=f-i;const a=pts[i],b=pts[i+1];if(document.body.contains(tok)){tok.setAttribute("cx",a[0]+(b[0]-a[0])*r);tok.setAttribute("cy",a[1]+(b[1]-a[1])*r)}if(p<1)requestAnimationFrame(stepf)};requestAnimationFrame(stepf)}else{tok.setAttribute("cx",ends[0].x);tok.setAttribute("cy",ends[0].y)}
